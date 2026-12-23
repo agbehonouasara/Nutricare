@@ -1,0 +1,768 @@
+
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+:root {
+    --green-deep:  #052e2c;
+    --green-mid:   #0f6e56;
+    --green-main:  #1d9e75;
+    --green-light: #5dcaa5;
+    --green-pale:  #e1f5ee;
+    --text:        #1a1e1d;
+    --text-muted:  #5c6b67;
+    --text-hint:   #9aadaa;
+    --border:      #d8e5e2;
+    --bg:          #f4f8f7;
+    --white:       #ffffff;
+    --error:       #c0392b;
+    --radius-sm:   8px;
+    --radius-md:   12px;
+    --radius-lg:   18px;
+}
+
+body {
+    font-family: 'Instrument Sans', sans-serif;
+    font-weight: 400;
+    background: var(--bg);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem 1rem;
+    color: var(--text);
+}
+
+/* ── Background décoratif ── */
+.page-bg {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 0;
+}
+
+.bg-circle {
+    position: absolute;
+    border-radius: 50%;
+    background: var(--green-pale);
+    opacity: 0.6;
+}
+
+.bg-circle--1 {
+    width: 500px;
+    height: 500px;
+    top: -200px;
+    left: -150px;
+}
+
+.bg-circle--2 {
+    width: 350px;
+    height: 350px;
+    bottom: -120px;
+    right: -100px;
+}
+
+/* ── Card principale ── */
+.card {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    width: 100%;
+    max-width: 760px;
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    box-shadow: 0 24px 64px rgba(5, 46, 44, 0.14), 0 4px 16px rgba(5, 46, 44, 0.08);
+    animation: slideUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes slideUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── Sidebar ── */
+.sidebar {
+    width: 230px;
+    flex-shrink: 0;
+    background: var(--green-deep);
+    padding: 2rem 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    position: relative;
+    overflow: hidden;
+}
+
+.sidebar::before {
+    content: '';
+    position: absolute;
+    top: -70px;
+    right: -70px;
+    width: 180px;
+    height: 180px;
+    border-radius: 50%;
+    background: rgba(29, 158, 117, 0.15);
+}
+
+.sidebar::after {
+    content: '';
+    position: absolute;
+    bottom: -50px;
+    left: -50px;
+    width: 140px;
+    height: 140px;
+    border-radius: 50%;
+    background: rgba(29, 158, 117, 0.1);
+}
+
+/* Branding */
+.brand {
+    position: relative;
+    z-index: 1;
+}
+
+.brand-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 9px;
+    background: var(--green-main);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 0.7rem;
+}
+
+.brand-icon svg {
+    width: 16px;
+    height: 16px;
+}
+
+.brand-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15rem;
+    color: var(--white);
+    letter-spacing: 0.01em;
+}
+
+.brand-tagline {
+    font-size: 0.72rem;
+    color: rgba(255, 255, 255, 0.4);
+    margin-top: 0.2rem;
+    font-weight: 300;
+}
+
+/* Étapes */
+.steps {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.step {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.65rem;
+    padding: 0.6rem 0;
+    border-bottom: 0.5px solid rgba(255, 255, 255, 0.07);
+}
+
+.step:last-child {
+    border-bottom: none;
+}
+
+.step__num {
+    width: 22px;
+    height: 22px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    border: 1px solid rgba(29, 158, 117, 0.4);
+    background: rgba(29, 158, 117, 0.15);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.65rem;
+    color: var(--green-light);
+    font-weight: 500;
+    margin-top: 1px;
+}
+
+.step--active .step__num {
+    background: var(--green-main);
+    border-color: var(--green-main);
+    color: var(--white);
+}
+
+.step__label {
+    font-size: 0.77rem;
+    color: rgba(255, 255, 255, 0.35);
+    font-weight: 300;
+    line-height: 1.35;
+}
+
+.step--active .step__label {
+    color: rgba(255, 255, 255, 0.88);
+    font-weight: 400;
+}
+
+/* Note sécurité */
+.sidebar-note {
+    position: relative;
+    z-index: 1;
+    margin-top: auto;
+    padding: 0.8rem;
+    background: rgba(29, 158, 117, 0.1);
+    border: 1px solid rgba(29, 158, 117, 0.2);
+    border-radius: var(--radius-sm);
+}
+
+.sidebar-note p {
+    font-size: 0.71rem;
+    color: rgba(255, 255, 255, 0.45);
+    line-height: 1.55;
+    font-weight: 300;
+}
+
+.sidebar-note strong {
+    color: var(--green-light);
+    font-weight: 500;
+}
+
+/* ── Contenu principal ── */
+.main {
+    flex: 1;
+    background: var(--white);
+    padding: 2rem 2.2rem 2.2rem;
+    overflow-y: auto;
+}
+
+.main-header {
+    margin-bottom: 1.5rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--border);
+}
+
+.main-header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.45rem;
+    font-weight: 500;
+    color: var(--text);
+}
+
+.main-header p {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    margin-top: 0.25rem;
+    font-weight: 300;
+}
+
+/* ── Formulaire ── */
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.9rem;
+}
+
+/* Champ */
+.field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+}
+
+.field > label {
+    font-size: 0.71rem;
+    font-weight: 500;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+/* Inputs & selects */
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="date"],
+select {
+    width: 100%;
+    padding: 0.62rem 0.85rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    font-family: 'Instrument Sans', sans-serif;
+    font-size: 0.85rem;
+    color: var(--text);
+    background: var(--bg);
+    transition: border-color 0.18s, background 0.18s, box-shadow 0.18s;
+    outline: none;
+    appearance: none;
+}
+
+input[type="text"]:focus,
+input[type="email"]:focus,
+input[type="password"]:focus,
+input[type="date"]:focus,
+select:focus {
+    border-color: var(--green-main);
+    background: var(--white);
+    box-shadow: 0 0 0 3px rgba(29, 158, 117, 0.12);
+}
+
+input::placeholder {
+    color: var(--text-hint);
+}
+
+input.is-error,
+select.is-error {
+    border-color: var(--error);
+    background: #fff5f5;
+}
+
+/* Message d'erreur */
+.error-msg {
+    font-size: 0.74rem;
+    color: var(--error);
+}
+
+/* ── Sélection type de diabète ── */
+.type-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.55rem;
+}
+
+.type-card {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    padding: 0.6rem 0.7rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    transition: border-color 0.15s, background 0.15s;
+}
+
+.type-card:hover {
+    background: var(--green-pale);
+    border-color: var(--green-light);
+}
+
+.type-card--active {
+    border-color: var(--green-main);
+    background: rgba(29, 158, 117, 0.06);
+}
+
+/* Cacher le radio natif */
+.type-card input[type="radio"] {
+    display: none;
+}
+
+/* Radio custom */
+.type-radio {
+    width: 14px;
+    height: 14px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    border: 1.5px solid var(--border);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: border-color 0.15s, background 0.15s;
+    position: relative;
+}
+
+.type-card--active .type-radio {
+    border-color: var(--green-main);
+    background: var(--green-main);
+}
+
+.type-card--active .type-radio::after {
+    content: '';
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--white);
+    display: block;
+}
+
+.type-text {
+    font-size: 0.77rem;
+    color: var(--text-muted);
+    line-height: 1.3;
+}
+
+.type-text strong {
+    display: block;
+    font-size: 0.8rem;
+    color: var(--text);
+    font-weight: 500;
+}
+
+/* ── Checkbox CGU ── */
+.check-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.55rem;
+}
+
+.check-row input[type="checkbox"] {
+    width: 15px;
+    height: 15px;
+    flex-shrink: 0;
+    margin-top: 1px;
+    accent-color: var(--green-main);
+    cursor: pointer;
+}
+
+.check-row label {
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    cursor: pointer;
+    line-height: 1.45;
+    font-weight: 300;
+    text-transform: none;
+    letter-spacing: 0;
+}
+
+.check-row a {
+    color: var(--green-mid);
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.check-row a:hover {
+    text-decoration: underline;
+}
+
+/* ── Bouton principal ── */
+.btn-submit {
+    width: 100%;
+    padding: 0.8rem;
+    background: linear-gradient(135deg, var(--green-mid), var(--green-deep));
+    color: var(--white);
+    border: none;
+    border-radius: var(--radius-sm);
+    font-family: 'Instrument Sans', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    cursor: pointer;
+    box-shadow: 0 6px 20px rgba(15, 110, 86, 0.3);
+    transition: filter 0.15s, transform 0.12s, box-shadow 0.15s;
+}
+
+.btn-submit:hover {
+    filter: brightness(1.08);
+    transform: translateY(-1px);
+    box-shadow: 0 10px 28px rgba(15, 110, 86, 0.4);
+}
+
+.btn-submit:active {
+    transform: translateY(0);
+}
+
+/* ── Lien connexion ── */
+.login-link {
+    text-align: center;
+    font-size: 0.78rem;
+    color: var(--text-hint);
+}
+
+.login-link a {
+    color: var(--green-mid);
+    font-weight: 500;
+    text-decoration: none;
+}
+
+.login-link a:hover {
+    text-decoration: underline;
+}
+
+/* ── Succès ── */
+.success-box {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1.2rem 1.4rem;
+    background: var(--green-pale);
+    border: 1px solid var(--green-light);
+    border-radius: var(--radius-md);
+    animation: fadeIn 0.4s ease;
+}
+
+.success-icon {
+    width: 38px;
+    height: 38px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: var(--green-main);
+    color: var(--white);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+    font-weight: 500;
+}
+
+.success-title {
+    font-weight: 500;
+    color: var(--green-deep);
+    font-size: 0.95rem;
+}
+
+.success-sub {
+    font-size: 0.82rem;
+    color: var(--green-mid);
+    margin-top: 0.2rem;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: scale(0.97); }
+    to   { opacity: 1; transform: scale(1); }
+}
+
+/* ── Mot de passe (toggle afficher/masquer) ── */
+.pw-wrap {
+    position: relative;
+}
+
+.pw-toggle {
+    position: absolute;
+    right: 0.7rem;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 1rem;
+    text-decoration: none;
+    color: var(--text-hint);
+    cursor: pointer;
+}
+
+/* ── Hint inline dans les labels ── */
+.label-hint {
+    font-weight: 300;
+    color: var(--text-hint);
+    text-transform: none;
+    letter-spacing: 0;
+}
+
+/* ── Note sous un champ ── */
+.field-note {
+    display: block;
+    font-size: 0.72rem;
+    color: var(--text-hint);
+    margin-top: 0.25rem;
+}
+
+/* ── Texte d'indication en tête d'étape ── */
+.step-hint {
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    font-weight: 300;
+    margin-bottom: 0.5rem;
+}
+
+/* ── Boutons navigation (Retour / Continuer) ── */
+.btn-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.75rem;
+    margin-top: 1rem;
+}
+
+.btn-back {
+    font-family: 'Instrument Sans', sans-serif;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    text-decoration: none;
+    font-weight: 400;
+}
+
+.btn-back:hover { color: var(--text); }
+
+/* ── Cartes type de diabète (pleine largeur, avec icône) ── */
+.type-grid--large {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.type-card--full {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    padding: 0.75rem 1rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    transition: border-color 0.15s, background 0.15s;
+}
+
+.type-card--full:hover {
+    background: var(--green-pale);
+    border-color: var(--green-light);
+}
+
+.type-card--full.type-card--active {
+    border-color: var(--green-main);
+    background: rgba(29, 158, 117, 0.06);
+}
+
+.type-card--full input[type="radio"] { display: none; }
+
+.type-card__icon { font-size: 1.4rem; flex-shrink: 0; }
+
+.type-card__body {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+    flex: 1;
+}
+
+.type-card__body strong {
+    font-size: 0.88rem;
+    color: var(--text);
+    font-weight: 500;
+}
+
+.type-card__desc {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    font-weight: 300;
+    line-height: 1.4;
+}
+
+.type-card__check {
+    font-size: 0.9rem;
+    color: var(--green-main);
+    opacity: 0;
+    transition: opacity 0.15s;
+}
+
+.type-card--active .type-card__check { opacity: 1; }
+
+/* ── Liste de médicaments (étape 3) ── */
+.med-list { display: flex; flex-direction: column; gap: 0.6rem; margin-bottom: 0.75rem; }
+
+.med-row {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr auto;
+    gap: 0.5rem;
+    align-items: end;
+}
+
+.med-field--name,
+.med-field--sm { display: flex; flex-direction: column; gap: 0.3rem; }
+
+.med-actions { display: flex; align-items: center; }
+
+.btn-remove {
+    width: 28px; height: 28px;
+    border: 1px solid #f3d2cd;
+    background: #fdf2f1;
+    color: var(--error);
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    font-size: 0.8rem;
+    display: flex; align-items: center; justify-content: center;
+    transition: background 0.15s;
+}
+
+.btn-remove:hover { background: #fee2e2; }
+
+.btn-remove-placeholder { width: 28px; }
+
+.btn-add {
+    font-family: 'Instrument Sans', sans-serif;
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: var(--green-mid);
+    background: var(--green-pale);
+    border: 1px solid var(--green-light);
+    border-radius: var(--radius-sm);
+    padding: 0.45rem 0.85rem;
+    cursor: pointer;
+    margin-bottom: 0.75rem;
+    transition: background 0.15s;
+}
+
+.btn-add:hover { background: #c8ede0; }
+
+/* ── Récapitulatif (étape 4) ── */
+.recap-box {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 0.9rem 1rem;
+    margin: 0.75rem 0;
+}
+
+.recap-title {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 0.6rem;
+}
+
+.recap-grid {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 0.3rem 0.75rem;
+}
+
+.recap-label {
+    font-size: 0.78rem;
+    color: var(--text-hint);
+    font-weight: 300;
+}
+
+.recap-value {
+    font-size: 0.78rem;
+    color: var(--text);
+    font-weight: 400;
+}
+
+/* ── Responsive ── */
+@media (max-width: 600px) {
+    .card {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+        padding: 1.2rem 1.4rem;
+        flex-direction: row;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 1rem;
+    }
+
+    .sidebar::before,
+    .sidebar::after {
+        display: none;
+    }
+
+    .steps,
+    .sidebar-note {
+        display: none;
+    }
+
+    .main {
+        padding: 1.5rem;
+    }
+
+    .form-grid,
+    .type-grid {
+        grid-template-columns: 1fr;
+    }
+}

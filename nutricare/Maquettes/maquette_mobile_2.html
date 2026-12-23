@@ -1,0 +1,980 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>NutriCare+ — Les 5 Fonctionnalités Essentielles</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --blue:#4A90E2; --blue-dk:#22548F; --blue-lt:#EEF5FF;
+  --green:#2ECC71; --green-dk:#11A04F; --green-lt:#E8FBF2;
+  --red:#E74C3C; --red-lt:#FDECEA;
+  --orange:#F49C12; --orange-lt:#FFF3E0;
+  --purple:#8B44D4; --purple-lt:#F3ECFC;
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family:'Inter',-apple-system,sans-serif; background:#080D18; color:#fff; min-height:100vh; }
+
+/* ── PAGE HEADER ── */
+.page-header { text-align:center; padding:64px 40px 48px; }
+.tag { display:inline-block; background:rgba(74,144,226,0.15); border:1px solid rgba(74,144,226,0.3); color:var(--blue); border-radius:20px; padding:6px 18px; font-size:12px; font-weight:600; letter-spacing:0.8px; text-transform:uppercase; margin-bottom:20px; }
+.page-title { font-size:40px; font-weight:900; letter-spacing:-1.5px; margin-bottom:12px; }
+.page-title span { background:linear-gradient(90deg,var(--blue),var(--green)); -webkit-background-clip:text; -webkit-text-fill-color:transparent; }
+.page-sub { font-size:16px; color:rgba(255,255,255,0.5); max-width:520px; margin:0 auto; line-height:1.6; }
+
+/* ── SECTION DIVIDER ── */
+.section-label { display:flex; align-items:center; gap:16px; padding:0 60px; margin-bottom:32px; margin-top:56px; }
+.sl-num { width:48px; height:48px; border-radius:14px; display:flex; align-items:center; justify-content:center; font-size:20px; font-weight:900; flex-shrink:0; }
+.sl-text { flex:1; }
+.sl-title { font-size:22px; font-weight:800; color:#fff; margin-bottom:2px; }
+.sl-sub { font-size:13px; color:rgba(255,255,255,0.45); }
+.sl-rule { flex:1; height:1px; background:rgba(255,255,255,0.08); }
+
+/* ── PHONE FRAME WRAPPER ── */
+.pw { width:254px; height:549px; display:block; position:relative; flex-shrink:0; }
+.pf { width:390px; height:844px; transform:scale(0.65); transform-origin:top left; border-radius:44px; overflow:hidden; box-shadow:0 28px 70px rgba(0,0,0,0.7), 0 0 0 1px rgba(255,255,255,0.07); position:relative; }
+
+/* ── SECTION LAYOUTS ── */
+.section-row { display:flex; align-items:flex-start; gap:48px; padding:0 60px 0; }
+.section-row.reverse { flex-direction:row-reverse; }
+.phones-pair { display:flex; gap:20px; align-items:flex-start; }
+.phone-label { text-align:center; margin-top:12px; font-size:11px; font-weight:600; color:rgba(255,255,255,0.3); letter-spacing:0.5px; text-transform:uppercase; }
+
+/* ── FIELD LIST ── */
+.field-list { background:rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.08); border-radius:14px; padding:16px 18px; margin-top:20px; }
+.fl-title { font-size:11px; font-weight:700; color:rgba(255,255,255,0.3); letter-spacing:0.8px; text-transform:uppercase; margin-bottom:12px; }
+.fl-item { display:flex; align-items:flex-start; gap:10px; padding:8px 0; border-bottom:1px solid rgba(255,255,255,0.05); }
+.fl-item:last-child { border-bottom:none; }
+.fl-icon { font-size:14px; flex-shrink:0; margin-top:1px; }
+.fl-name { font-size:13px; font-weight:700; color:rgba(255,255,255,0.75); margin-bottom:1px; }
+.fl-hint { font-size:11px; color:rgba(255,255,255,0.35); }
+.section-desc { flex:1; padding-top:20px; max-width:380px; }
+.sd-badge { display:inline-flex; align-items:center; gap:6px; background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.1); border-radius:8px; padding:5px 12px; font-size:11px; font-weight:600; color:rgba(255,255,255,0.6); margin-bottom:20px; letter-spacing:0.4px; }
+.sd-title { font-size:24px; font-weight:800; color:#fff; margin-bottom:12px; line-height:1.3; }
+.sd-body { font-size:14px; color:rgba(255,255,255,0.5); line-height:1.75; }
+.sd-highlight { margin-top:20px; border-left:3px solid var(--blue); padding-left:16px; }
+.sd-hl-text { font-size:13px; color:rgba(255,255,255,0.6); line-height:1.6; }
+.ux-pills { display:flex; flex-wrap:wrap; gap:8px; margin-top:20px; }
+.ux-pill { background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.1); border-radius:20px; padding:5px 14px; font-size:12px; color:rgba(255,255,255,0.55); font-weight:500; }
+
+/* ── PHONE STATUS BAR ── */
+.sb { height:44px; display:flex; align-items:center; justify-content:space-between; padding:0 28px 0 24px; font-size:12px; font-weight:700; flex-shrink:0; }
+
+/* ── SHARED PHONE COMPONENTS ── */
+.ph-btn-primary { width:100%; padding:17px; border-radius:16px; background:linear-gradient(135deg,var(--blue),var(--blue-dk)); color:#fff; font-size:16px; font-weight:800; border:none; letter-spacing:0.2px; cursor:pointer; }
+.ph-btn-green { background:linear-gradient(135deg,var(--green),var(--green-dk)); }
+.ph-btn-ghost { width:100%; padding:14px; border-radius:14px; background:rgba(255,255,255,0.08); color:rgba(255,255,255,0.7); font-size:14px; font-weight:600; border:none; cursor:pointer; }
+
+/* ══════════════════════════════════════
+   SCREEN 1 — QUICK GLUCOSE ENTRY
+════════════════════════════════════════ */
+.sc1 { width:390px; height:844px; background:#0B1220; display:flex; flex-direction:column; }
+.sc1-header { padding:44px 28px 24px; }
+.sc1-back { display:flex; align-items:center; gap:8px; margin-bottom:18px; color:rgba(255,255,255,0.4); font-size:14px; }
+.sc1-title { font-size:28px; font-weight:900; color:#fff; margin-bottom:4px; }
+.sc1-sub { font-size:14px; color:rgba(255,255,255,0.4); }
+.sc1-context-auto { display:flex; align-items:center; gap:8px; margin-top:10px; background:rgba(46,204,113,0.1); border:1px solid rgba(46,204,113,0.25); border-radius:10px; padding:8px 12px; }
+.sc1-ctx-dot { width:8px; height:8px; border-radius:50%; background:var(--green); flex-shrink:0; }
+.sc1-ctx-txt { font-size:12px; color:var(--green); font-weight:600; }
+.sc1-value-area { flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:0 28px; }
+.sc1-big-input { display:flex; align-items:baseline; gap:8px; margin-bottom:8px; }
+.sc1-number { font-size:100px; font-weight:900; color:#fff; letter-spacing:-4px; line-height:1; min-width:200px; text-align:center; }
+.sc1-unit { font-size:20px; font-weight:500; color:rgba(255,255,255,0.35); }
+.sc1-cursor { width:3px; height:80px; background:var(--blue); border-radius:2px; animation:blink 1s infinite; }
+@keyframes blink { 0%,100%{opacity:1} 50%{opacity:0} }
+.sc1-range { font-size:13px; color:rgba(255,255,255,0.3); margin-bottom:32px; }
+.sc1-context-label { font-size:12px; font-weight:700; color:rgba(255,255,255,0.4); letter-spacing:0.8px; text-transform:uppercase; margin-bottom:12px; align-self:flex-start; width:100%; }
+.sc1-segs { display:flex; gap:8px; width:100%; margin-bottom:28px; }
+.sc1-seg { flex:1; padding:12px 4px; border-radius:14px; background:rgba(255,255,255,0.06); border:1.5px solid rgba(255,255,255,0.08); text-align:center; font-size:13px; font-weight:600; color:rgba(255,255,255,0.45); }
+.sc1-seg.active { background:rgba(74,144,226,0.2); border-color:var(--blue); color:#fff; }
+.sc1-time-row { display:flex; align-items:center; gap:10px; width:100%; margin-bottom:28px; }
+.sc1-time-lbl { font-size:12px; font-weight:700; color:rgba(255,255,255,0.4); letter-spacing:0.8px; text-transform:uppercase; width:52px; flex-shrink:0; }
+.sc1-time-val { flex:1; background:rgba(255,255,255,0.06); border:1.5px solid rgba(255,255,255,0.1); border-radius:12px; padding:11px 14px; font-size:15px; font-weight:700; color:#fff; display:flex; align-items:center; justify-content:space-between; }
+.sc1-note-row { width:100%; }
+.sc1-note-input { width:100%; background:rgba(255,255,255,0.04); border:1.5px dashed rgba(255,255,255,0.1); border-radius:12px; padding:12px 14px; font-size:14px; color:rgba(255,255,255,0.3); }
+.sc1-footer { padding:20px 28px 36px; }
+.sc1-log-btn { width:100%; padding:18px; border-radius:18px; background:linear-gradient(135deg,#2ECC71,#11A04F); color:#fff; font-size:17px; font-weight:800; border:none; box-shadow:0 8px 24px rgba(46,204,113,0.35); display:flex; align-items:center; justify-content:center; gap:10px; }
+.sc1-steps { display:flex; justify-content:center; gap:8px; margin-top:14px; }
+.sc1-step { font-size:11px; color:rgba(255,255,255,0.3); }
+.sc1-step.done { color:var(--green); font-weight:600; }
+
+/* ══════════════════════════════════════
+   SCREEN 2 — MEDICAL PROFILE
+════════════════════════════════════════ */
+.sc2 { width:390px; height:844px; background:#F0F4FA; display:flex; flex-direction:column; }
+.sc2-header { background:linear-gradient(160deg,#1A2332,#22548F); padding:48px 28px 28px; }
+.sc2-steps { display:flex; gap:6px; margin-bottom:20px; }
+.sc2-step-dot { height:5px; border-radius:3px; flex:1; background:rgba(255,255,255,0.2); }
+.sc2-step-dot.done { background:#fff; }
+.sc2-step-dot.active { background:var(--green); }
+.sc2-step-lbl { font-size:12px; color:rgba(255,255,255,0.5); margin-bottom:6px; font-weight:600; letter-spacing:0.5px; }
+.sc2-step-title { font-size:24px; font-weight:800; color:#fff; margin-bottom:4px; }
+.sc2-step-sub { font-size:13px; color:rgba(255,255,255,0.55); }
+.sc2-body { flex:1; padding:24px 22px; overflow:hidden; }
+.sc2-cards { display:flex; flex-direction:column; gap:12px; margin-bottom:20px; }
+.sc2-card { background:#fff; border-radius:18px; padding:18px 20px; border:2px solid transparent; display:flex; align-items:center; gap:16px; box-shadow:0 2px 12px rgba(0,0,0,0.06); }
+.sc2-card.selected { border-color:var(--blue); background:#EEF5FF; }
+.sc2-card-icon { width:44px; height:44px; border-radius:13px; display:flex; align-items:center; justify-content:center; font-size:22px; flex-shrink:0; }
+.sc2-card-name { font-size:15px; font-weight:700; color:#1A2332; margin-bottom:2px; }
+.sc2-card-sub { font-size:12px; color:#9AAAB8; }
+.sc2-check { width:26px; height:26px; border-radius:50%; background:var(--blue); display:flex; align-items:center; justify-content:center; color:#fff; font-size:13px; font-weight:700; margin-left:auto; flex-shrink:0; }
+.sc2-sep { font-size:11px; font-weight:700; color:#9AAAB8; letter-spacing:0.8px; text-transform:uppercase; margin:0 0 12px; }
+.sc2-row { display:flex; gap:10px; margin-bottom:12px; }
+.sc2-field { flex:1; }
+.sc2-fl { font-size:11px; font-weight:700; color:#9AAAB8; letter-spacing:0.5px; text-transform:uppercase; margin-bottom:5px; }
+.sc2-fi { width:100%; background:#fff; border:1.5px solid #E0E8F0; border-radius:12px; padding:12px 14px; font-size:15px; font-weight:700; color:#1A2332; font-family:inherit; }
+.sc2-fi.active { border-color:var(--blue); }
+.sc2-footer { padding:16px 22px 32px; }
+.sc2-next-btn { width:100%; padding:17px; border-radius:16px; background:linear-gradient(135deg,var(--blue),var(--blue-dk)); color:#fff; font-size:16px; font-weight:800; border:none; }
+.sc2-skip { text-align:center; font-size:13px; color:#9AAAB8; margin-top:12px; }
+
+/* ══════════════════════════════════════
+   SCREEN 3 — MEDICATION REMINDER
+════════════════════════════════════════ */
+.sc3 { width:390px; height:844px; background:#0B1220; display:flex; flex-direction:column; }
+.sc3-overlay { flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:32px 24px; }
+.sc3-icon-ring { width:100px; height:100px; border-radius:50%; background:rgba(74,144,226,0.12); border:2px solid rgba(74,144,226,0.3); display:flex; align-items:center; justify-content:center; margin-bottom:24px; position:relative; }
+.sc3-icon-ring::before { content:''; position:absolute; inset:-8px; border-radius:50%; border:1.5px solid rgba(74,144,226,0.12); }
+.sc3-icon-ring::after { content:''; position:absolute; inset:-16px; border-radius:50%; border:1px solid rgba(74,144,226,0.07); }
+.sc3-time-badge { background:rgba(244,156,18,0.15); border:1px solid rgba(244,156,18,0.3); border-radius:20px; padding:6px 18px; font-size:13px; font-weight:700; color:var(--orange); margin-bottom:16px; }
+.sc3-med-name { font-size:32px; font-weight:900; color:#fff; text-align:center; margin-bottom:8px; letter-spacing:-0.5px; }
+.sc3-med-dose { font-size:20px; font-weight:600; color:rgba(255,255,255,0.4); text-align:center; margin-bottom:12px; }
+.sc3-instruction { font-size:14px; color:rgba(255,255,255,0.5); text-align:center; line-height:1.6; max-width:280px; margin-bottom:32px; }
+.sc3-card { background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.08); border-radius:20px; width:100%; padding:20px; margin-bottom:24px; }
+.sc3-row { display:flex; align-items:center; justify-content:space-between; padding:8px 0; border-bottom:1px solid rgba(255,255,255,0.06); }
+.sc3-row:last-child { border-bottom:none; }
+.sc3-rl { font-size:12px; color:rgba(255,255,255,0.35); font-weight:500; }
+.sc3-rv { font-size:14px; color:#fff; font-weight:700; }
+.sc3-actions { display:flex; flex-direction:column; gap:10px; width:100%; }
+.sc3-take-btn { width:100%; padding:18px; border-radius:18px; background:linear-gradient(135deg,#2ECC71,#11A04F); color:#fff; font-size:17px; font-weight:800; border:none; box-shadow:0 8px 24px rgba(46,204,113,0.3); display:flex; align-items:center; justify-content:center; gap:10px; }
+.sc3-snooze-btn { width:100%; padding:14px; border-radius:14px; background:rgba(244,156,18,0.12); border:1px solid rgba(244,156,18,0.25); color:var(--orange); font-size:14px; font-weight:700; }
+.sc3-skip-btn { text-align:center; font-size:13px; color:rgba(255,255,255,0.25); margin-top:4px; }
+
+/* ══════════════════════════════════════
+   SCREEN 4 — GLUCOSE ALERT
+════════════════════════════════════════ */
+.sc4 { width:390px; height:844px; background:#0B1220; display:flex; flex-direction:column; }
+.sc4-alert-bar { background:linear-gradient(90deg,#C0392B,var(--red)); padding:14px 24px; display:flex; align-items:center; gap:10px; flex-shrink:0; }
+.sc4-ab-icon { font-size:20px; }
+.sc4-ab-text { font-size:13px; font-weight:800; color:#fff; letter-spacing:0.3px; }
+.sc4-ab-badge { margin-left:auto; background:rgba(255,255,255,0.2); border-radius:20px; padding:3px 10px; font-size:11px; font-weight:700; color:#fff; }
+.sc4-body { flex:1; padding:24px 24px; overflow:hidden; }
+.sc4-hero { background:linear-gradient(135deg,#2D0A08,#5C1A15); border-radius:24px; padding:28px; margin-bottom:20px; text-align:center; border:1px solid rgba(231,76,60,0.3); }
+.sc4-hero-lbl { font-size:13px; font-weight:600; color:rgba(231,76,60,0.7); margin-bottom:12px; letter-spacing:0.5px; text-transform:uppercase; }
+.sc4-hero-val { font-size:80px; font-weight:900; color:var(--red); letter-spacing:-3px; line-height:1; }
+.sc4-hero-unit { font-size:20px; font-weight:400; color:rgba(255,255,255,0.4); }
+.sc4-hero-target { font-size:13px; color:rgba(255,255,255,0.4); margin-top:8px; }
+.sc4-hero-badge { display:inline-block; background:rgba(231,76,60,0.2); border:1px solid rgba(231,76,60,0.4); border-radius:20px; padding:6px 18px; font-size:13px; font-weight:700; color:var(--red); margin-top:14px; }
+.sc4-info-card { background:rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.07); border-radius:18px; padding:18px 20px; margin-bottom:16px; }
+.sc4-ic-title { font-size:13px; font-weight:700; color:rgba(255,255,255,0.5); margin-bottom:12px; letter-spacing:0.5px; text-transform:uppercase; }
+.sc4-ic-row { display:flex; align-items:flex-start; gap:10px; margin-bottom:10px; }
+.sc4-ic-row:last-child { margin-bottom:0; }
+.sc4-ic-dot { width:8px; height:8px; border-radius:50%; background:var(--orange); flex-shrink:0; margin-top:5px; }
+.sc4-ic-text { font-size:13px; color:rgba(255,255,255,0.6); line-height:1.5; }
+.sc4-actions { display:flex; gap:10px; }
+.sc4-note-btn { flex:1; padding:15px; border-radius:14px; background:rgba(74,144,226,0.15); border:1px solid rgba(74,144,226,0.3); color:var(--blue); font-size:14px; font-weight:700; }
+.sc4-dismiss-btn { padding:15px 24px; border-radius:14px; background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.08); color:rgba(255,255,255,0.4); font-size:14px; font-weight:600; }
+
+/* ══════════════════════════════════════
+   SCREEN 5 — PDF EXPORT
+════════════════════════════════════════ */
+.sc5 { width:390px; height:844px; background:#F0F4FA; display:flex; flex-direction:column; }
+.sc5-header { background:linear-gradient(160deg,#1A2332,#22548F); padding:48px 24px 28px; }
+.sc5-hl { font-size:12px; font-weight:700; color:rgba(255,255,255,0.4); letter-spacing:0.8px; text-transform:uppercase; margin-bottom:8px; }
+.sc5-htitle { font-size:24px; font-weight:900; color:#fff; margin-bottom:4px; }
+.sc5-hsub { font-size:13px; color:rgba(255,255,255,0.5); }
+.sc5-body { flex:1; padding:20px; overflow:hidden; }
+.sc5-period { background:#fff; border-radius:16px; padding:16px 18px; margin-bottom:16px; box-shadow:0 2px 12px rgba(0,0,0,0.06); }
+.sc5-pl { font-size:11px; font-weight:700; color:#9AAAB8; letter-spacing:0.5px; text-transform:uppercase; margin-bottom:10px; }
+.sc5-segs { display:flex; gap:8px; }
+.sc5-seg { flex:1; padding:10px; border-radius:10px; background:#F0F4FA; font-size:13px; font-weight:600; color:#9AAAB8; text-align:center; border:1.5px solid transparent; }
+.sc5-seg.active { background:#EEF5FF; border-color:var(--blue); color:var(--blue); }
+.sc5-preview { background:#fff; border-radius:16px; padding:16px 18px; margin-bottom:16px; box-shadow:0 2px 12px rgba(0,0,0,0.06); }
+.sc5-preview-header { display:flex; align-items:center; gap:10px; margin-bottom:14px; }
+.sc5-pdf-icon { width:38px; height:46px; background:linear-gradient(135deg,#E74C3C,#C0392B); border-radius:8px; display:flex; align-items:center; justify-content:center; font-size:16px; color:#fff; flex-shrink:0; }
+.sc5-preview-title { font-size:13px; font-weight:700; color:#1A2332; }
+.sc5-preview-sub { font-size:11px; color:#9AAAB8; margin-top:1px; }
+.sc5-mini-report { background:#F8FAFD; border-radius:10px; padding:12px; }
+.sc5-mr-title { font-size:10px; font-weight:700; color:#9AAAB8; letter-spacing:0.5px; text-transform:uppercase; margin-bottom:8px; }
+.sc5-mr-row { display:flex; justify-content:space-between; margin-bottom:6px; }
+.sc5-mr-lbl { font-size:11px; color:#9AAAB8; }
+.sc5-mr-val { font-size:11px; font-weight:700; color:#1A2332; }
+.sc5-includes { background:#fff; border-radius:16px; padding:16px 18px; margin-bottom:16px; box-shadow:0 2px 12px rgba(0,0,0,0.06); }
+.sc5-il { font-size:11px; font-weight:700; color:#9AAAB8; letter-spacing:0.5px; text-transform:uppercase; margin-bottom:10px; }
+.sc5-check-row { display:flex; align-items:center; gap:10px; padding:7px 0; border-bottom:1px solid #F0F4FA; }
+.sc5-check-row:last-child { border-bottom:none; }
+.sc5-chk { width:22px; height:22px; border-radius:7px; background:var(--blue); display:flex; align-items:center; justify-content:center; color:#fff; font-size:12px; font-weight:700; flex-shrink:0; }
+.sc5-chk.off { background:#E0E8F0; color:transparent; }
+.sc5-chk-lbl { font-size:13px; font-weight:600; color:#1A2332; }
+.sc5-footer { padding:0 20px 32px; }
+.sc5-gen-btn { width:100%; padding:17px; border-radius:16px; background:linear-gradient(135deg,#22548F,var(--purple)); color:#fff; font-size:16px; font-weight:800; border:none; box-shadow:0 8px 24px rgba(34,84,143,0.3); display:flex; align-items:center; justify-content:center; gap:10px; }
+
+/* ── FOOTER ── */
+.page-footer { text-align:center; padding:60px 40px; color:rgba(255,255,255,0.2); font-size:13px; }
+.page-footer strong { color:rgba(255,255,255,0.4); }
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════ PAGE HEADER ═══════════════════ -->
+<div class="page-header">
+  <div class="tag">🎯 Principe de Pareto — 80/20</div>
+  <h1 class="page-title">Les <span>5 fonctionnalités</span> qui font<br>tout NutriCare+</h1>
+  <p class="page-sub">20% des features qui génèrent 80% de la valeur médicale et de l'engagement utilisateur.</p>
+</div>
+
+<!-- ═══════════════════ SCREEN 1 ═══════════════════ -->
+<div class="section-label">
+  <div class="sl-num" style="background:linear-gradient(135deg,#11A04F,#2ECC71);color:#fff;">1</div>
+  <div class="sl-text">
+    <div class="sl-title">Saisie glycémie ultra-rapide</div>
+    <div class="sl-sub">Le cœur du projet — 3 champs, contexte auto, 1 clic</div>
+  </div>
+  <div class="sl-rule"></div>
+</div>
+
+<div class="section-row">
+  <div class="phones-pair">
+  <div>
+  <div class="pw">
+    <div class="pf">
+      <div class="sc1">
+        <!-- Status bar -->
+        <div class="sb" style="background:#0B1220;color:rgba(255,255,255,0.6);">
+          <span>9:41</span><span>⚡ 87%</span>
+        </div>
+        <div class="sc1-header">
+          <div class="sc1-back">← Retour</div>
+          <div class="sc1-title">Enregistrer glycémie</div>
+          <div class="sc1-sub">Lecture rapide — 3 secondes</div>
+          <div class="sc1-context-auto">
+            <div class="sc1-ctx-dot"></div>
+            <div class="sc1-ctx-txt">🕐 14:30 — Contexte post-repas détecté automatiquement</div>
+          </div>
+        </div>
+        <div class="sc1-value-area">
+          <div style="display:flex;align-items:baseline;gap:8px;margin-bottom:8px;">
+            <div class="sc1-number">126</div>
+            <div class="sc1-cursor"></div>
+            <div class="sc1-unit">mg/dL</div>
+          </div>
+          <div class="sc1-range">Cible personnalisée : 70 – 120 mg/dL</div>
+          <div class="sc1-context-label">Contexte de la mesure</div>
+          <div class="sc1-segs">
+            <div class="sc1-seg">🌅 À jeun</div>
+            <div class="sc1-seg active">🍽️ Post-repas</div>
+            <div class="sc1-seg">🏃 Sport</div>
+          </div>
+          <div class="sc1-time-row">
+            <div class="sc1-time-lbl">HEURE</div>
+            <div class="sc1-time-val">
+              <span>14:30</span>
+              <span style="font-size:12px;color:rgba(255,255,255,0.3);">✎</span>
+            </div>
+          </div>
+          <div class="sc1-note-row">
+            <div class="sc1-note-input">Note (optionnel) — ex. Après le repas...</div>
+          </div>
+        </div>
+        <div class="sc1-footer">
+          <div class="sc1-log-btn">✓ Enregistrer la lecture</div>
+          <div class="sc1-steps">
+            <div class="sc1-step done">✓ Valeur</div>
+            <div class="sc1-step done">✓ Contexte</div>
+            <div class="sc1-step done">✓ Heure</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="phone-label">Écran principal</div>
+  </div>
+  <!-- Second phone: numeric keyboard -->
+  <div>
+  <div class="pw">
+    <div class="pf">
+      <div class="sc1">
+        <div class="sb" style="background:#0B1220;color:rgba(255,255,255,0.6);"><span>9:41</span><span>⚡ 87%</span></div>
+        <div style="padding:24px 28px 8px;">
+          <div style="font-size:22px;font-weight:900;color:#fff;margin-bottom:4px;">Valeur glycémie</div>
+          <div style="font-size:13px;color:rgba(255,255,255,0.4);">Saisissez votre lecture actuelle</div>
+        </div>
+        <div style="flex:1;display:flex;flex-direction:column;align-items:center;padding:8px 28px;">
+          <div style="display:flex;align-items:baseline;gap:8px;margin-bottom:6px;padding:16px 24px;background:rgba(255,255,255,0.05);border-radius:18px;width:100%;justify-content:center;">
+            <div style="font-size:72px;font-weight:900;color:#fff;letter-spacing:-3px;line-height:1;">1</div>
+            <div style="font-size:72px;font-weight:900;color:#fff;letter-spacing:-3px;line-height:1;">2</div>
+            <div style="font-size:72px;font-weight:900;color:#fff;letter-spacing:-3px;line-height:1;">6</div>
+            <div style="width:3px;height:60px;background:var(--blue);border-radius:2px;animation:blink 1s infinite;"></div>
+            <div style="font-size:18px;color:rgba(255,255,255,0.35);margin-left:4px;">mg/dL</div>
+          </div>
+          <div style="display:inline-block;background:rgba(244,156,18,0.12);border:1px solid rgba(244,156,18,0.3);border-radius:10px;padding:6px 14px;font-size:12px;font-weight:600;color:var(--orange);margin-bottom:20px;">⚠️ Au-dessus de votre cible (70–120)</div>
+          <!-- Numeric keypad -->
+          <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;width:100%;">
+            <div style="background:rgba(255,255,255,0.07);border-radius:14px;padding:18px;text-align:center;font-size:24px;font-weight:700;color:#fff;">1</div>
+            <div style="background:rgba(255,255,255,0.07);border-radius:14px;padding:18px;text-align:center;font-size:24px;font-weight:700;color:#fff;">2</div>
+            <div style="background:rgba(255,255,255,0.07);border-radius:14px;padding:18px;text-align:center;font-size:24px;font-weight:700;color:#fff;">3</div>
+            <div style="background:rgba(255,255,255,0.07);border-radius:14px;padding:18px;text-align:center;font-size:24px;font-weight:700;color:#fff;">4</div>
+            <div style="background:rgba(255,255,255,0.07);border-radius:14px;padding:18px;text-align:center;font-size:24px;font-weight:700;color:#fff;">5</div>
+            <div style="background:rgba(255,255,255,0.07);border-radius:14px;padding:18px;text-align:center;font-size:24px;font-weight:700;color:#fff;">6</div>
+            <div style="background:rgba(255,255,255,0.07);border-radius:14px;padding:18px;text-align:center;font-size:24px;font-weight:700;color:#fff;">7</div>
+            <div style="background:rgba(255,255,255,0.07);border-radius:14px;padding:18px;text-align:center;font-size:24px;font-weight:700;color:#fff;">8</div>
+            <div style="background:rgba(255,255,255,0.07);border-radius:14px;padding:18px;text-align:center;font-size:24px;font-weight:700;color:#fff;">9</div>
+            <div style="background:rgba(255,255,255,0.04);border-radius:14px;padding:18px;text-align:center;font-size:18px;font-weight:700;color:rgba(255,255,255,0.3);"></div>
+            <div style="background:rgba(255,255,255,0.07);border-radius:14px;padding:18px;text-align:center;font-size:24px;font-weight:700;color:#fff;">0</div>
+            <div style="background:rgba(231,76,60,0.15);border-radius:14px;padding:18px;text-align:center;font-size:20px;font-weight:700;color:var(--red);">⌫</div>
+          </div>
+        </div>
+        <div style="padding:12px 28px 32px;">
+          <div class="sc1-log-btn">✓ Confirmer 126 mg/dL</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="phone-label">Saisie clavier</div>
+  </div>
+  </div><!-- /phones-pair -->
+
+  <div class="section-desc">
+    <div class="sd-badge">⚡ PRIORITÉ ABSOLUE</div>
+    <div class="sd-title">Si c'est trop long,<br>les gens arrêtent.</div>
+    <div class="sd-body">
+      La raison principale pour laquelle les apps de suivi glycémique échouent est simple : les formulaires sont trop compliqués. L'utilisateur abandonne après 3 jours.<br><br>
+      Ici, un seul gros champ numérique, trois boutons de contexte, et une heure auto-remplie. Le contexte est même prédit automatiquement selon l'heure de la journée.
+    </div>
+    <div class="sd-highlight">
+      <div class="sd-hl-text">Le contexte automatique est la feature clé : à 7h00 → "À jeun" s'active seul. Après 12h30 → "Post-repas". L'utilisateur n'a qu'à confirmer ou changer.</div>
+    </div>
+    <div class="field-list">
+      <div class="fl-title">Ce que l'utilisateur saisit</div>
+      <div class="fl-item"><div class="fl-icon">🔢</div><div><div class="fl-name">Valeur glycémique</div><div class="fl-hint">Nombre en mg/dL — ex. 126 · Clavier numérique dédié</div></div></div>
+      <div class="fl-item"><div class="fl-icon">🎯</div><div><div class="fl-name">Contexte (auto ou manuel)</div><div class="fl-hint">À jeun / Post-repas / Sport — auto selon l'heure</div></div></div>
+      <div class="fl-item"><div class="fl-icon">🕐</div><div><div class="fl-name">Heure de la mesure</div><div class="fl-hint">Auto-remplie à l'heure actuelle, modifiable</div></div></div>
+      <div class="fl-item"><div class="fl-icon">📝</div><div><div class="fl-name">Note (optionnel)</div><div class="fl-hint">Ex. "Après repas copieux" — libre, non obligatoire</div></div></div>
+    </div>
+    <div class="ux-pills">
+      <div class="ux-pill">⏱ 3 secondes max</div>
+      <div class="ux-pill">🤖 Contexte auto</div>
+      <div class="ux-pill">📱 Grand clavier numérique</div>
+      <div class="ux-pill">🎯 1 clic pour valider</div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════ SCREEN 2 ═══════════════════ -->
+<div class="section-label">
+  <div class="sl-num" style="background:linear-gradient(135deg,var(--blue-dk),var(--blue));color:#fff;">2</div>
+  <div class="sl-text">
+    <div class="sl-title">Profil médical initial</div>
+    <div class="sl-sub">Une seule fois — fondation de toute la personnalisation</div>
+  </div>
+  <div class="sl-rule"></div>
+</div>
+
+<div class="section-row reverse">
+  <div class="phones-pair">
+  <!-- Second phone: treatments step -->
+  <div>
+  <div class="pw">
+    <div class="pf">
+      <div class="sc2">
+        <div class="sc2-header">
+          <div class="sc2-steps">
+            <div class="sc2-step-dot done"></div>
+            <div class="sc2-step-dot done"></div>
+            <div class="sc2-step-dot active"></div>
+            <div class="sc2-step-dot"></div>
+          </div>
+          <div class="sc2-step-lbl">ÉTAPE 3 SUR 4</div>
+          <div class="sc2-step-title">Vos traitements</div>
+          <div class="sc2-step-sub">Médicaments actuellement prescrits</div>
+        </div>
+        <div class="sc2-body">
+          <div class="sc2-sep">Ajouter un médicament</div>
+          <div class="sc2-row">
+            <div class="sc2-field">
+              <div class="sc2-fl">Nom du médicament</div>
+              <input class="sc2-fi active" value="Metformin" readonly>
+            </div>
+          </div>
+          <div class="sc2-row">
+            <div class="sc2-field">
+              <div class="sc2-fl">Dosage</div>
+              <input class="sc2-fi" value="500 mg" readonly>
+            </div>
+            <div class="sc2-field">
+              <div class="sc2-fl">Fréquence</div>
+              <input class="sc2-fi" value="2× / jour" readonly>
+            </div>
+          </div>
+          <div class="sc2-row">
+            <div class="sc2-field">
+              <div class="sc2-fl">Heure prise 1</div>
+              <input class="sc2-fi" value="08:00" readonly>
+            </div>
+            <div class="sc2-field">
+              <div class="sc2-fl">Heure prise 2</div>
+              <input class="sc2-fi" value="20:00" readonly>
+            </div>
+          </div>
+          <div style="background:var(--green-lt);border-radius:12px;padding:10px 14px;margin-bottom:14px;display:flex;align-items:center;gap:8px;">
+            <span style="font-size:16px;">✅</span>
+            <div style="font-size:12px;font-weight:600;color:var(--green-dk);">Metformin 500mg ajouté</div>
+          </div>
+          <div class="sc2-sep">Médecin traitant</div>
+          <div class="sc2-row">
+            <div class="sc2-field">
+              <div class="sc2-fl">Nom du médecin</div>
+              <input class="sc2-fi" value="Dr. Martin" readonly>
+            </div>
+          </div>
+          <div class="sc2-row">
+            <div class="sc2-field">
+              <div class="sc2-fl">Spécialité</div>
+              <input class="sc2-fi" value="Endocrinologie" readonly>
+            </div>
+          </div>
+          <div style="background:#EEF5FF;border-radius:10px;padding:8px 12px;font-size:11px;color:var(--blue);font-weight:600;">+ Ajouter un autre médicament</div>
+        </div>
+        <div class="sc2-footer">
+          <div class="sc2-next-btn" style="display:block;text-align:center;padding:17px;border-radius:16px;background:linear-gradient(135deg,var(--blue),var(--blue-dk));color:#fff;font-size:16px;font-weight:800;">Continuer →</div>
+          <div class="sc2-skip">Étape suivante : Résumé &amp; Confirmation</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="phone-label">Étape 3 — Traitements</div>
+  </div>
+  <!-- Main phone -->
+  <div>
+  <div class="pw">
+    <div class="pf">
+      <div class="sc2">
+        <div class="sc2-header">
+          <div class="sc2-steps">
+            <div class="sc2-step-dot done"></div>
+            <div class="sc2-step-dot active"></div>
+            <div class="sc2-step-dot"></div>
+            <div class="sc2-step-dot"></div>
+          </div>
+          <div class="sc2-step-lbl">ÉTAPE 2 SUR 4</div>
+          <div class="sc2-step-title">Type de diabète</div>
+          <div class="sc2-step-sub">Choisissez votre diagnostic médical</div>
+        </div>
+        <div class="sc2-body">
+          <div class="sc2-cards">
+            <div class="sc2-card">
+              <div class="sc2-card-icon" style="background:#FFF3E0;">🔵</div>
+              <div>
+                <div class="sc2-card-name">Diabète de type 1</div>
+                <div class="sc2-card-sub">Insulino-dépendant · Dès l'enfance</div>
+              </div>
+            </div>
+            <div class="sc2-card selected">
+              <div class="sc2-card-icon" style="background:#EEF5FF;">🟣</div>
+              <div>
+                <div class="sc2-card-name">Diabète de type 2</div>
+                <div class="sc2-card-sub">Non-insulino-dépendant · Adulte</div>
+              </div>
+              <div class="sc2-check">✓</div>
+            </div>
+            <div class="sc2-card">
+              <div class="sc2-card-icon" style="background:#E8FBF2;">🟢</div>
+              <div>
+                <div class="sc2-card-name">Gestationnel</div>
+                <div class="sc2-card-sub">Pendant la grossesse</div>
+              </div>
+            </div>
+          </div>
+          <div class="sc2-sep">Vos objectifs médicaux</div>
+          <div class="sc2-row">
+            <div class="sc2-field">
+              <div class="sc2-fl">HbA1c cible</div>
+              <input class="sc2-fi active" value="< 7.0%" readonly>
+            </div>
+            <div class="sc2-field">
+              <div class="sc2-fl">Glucose cible</div>
+              <input class="sc2-fi" value="70–120" readonly>
+            </div>
+          </div>
+          <div class="sc2-row">
+            <div class="sc2-field">
+              <div class="sc2-fl">Poids (kg)</div>
+              <input class="sc2-fi" value="72" readonly>
+            </div>
+            <div class="sc2-field">
+              <div class="sc2-fl">Âge</div>
+              <input class="sc2-fi" value="34" readonly>
+            </div>
+          </div>
+        </div>
+        <div class="sc2-footer">
+          <div class="sc2-next-btn" style="display:block;text-align:center;padding:17px;border-radius:16px;background:linear-gradient(135deg,var(--blue),var(--blue-dk));color:#fff;font-size:16px;font-weight:800;">Continuer →</div>
+          <div class="sc2-skip">Étape suivante : Vos médicaments</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="phone-label">Étape 2 — Diabète</div>
+  </div>
+  </div><!-- /phones-pair -->
+
+  <div class="section-desc">
+    <div class="sd-badge">🏗️ FONDATION DU PROJET</div>
+    <div class="sd-title">Rempli une fois,<br>utilisé pour toujours.</div>
+    <div class="sd-body">
+      Le profil médical transforme une simple app de notes en outil médical intelligent. Sans le type de diabète et les cibles HbA1c, impossible de savoir si 126 mg/dL est normal ou dangereux.<br><br>
+      L'onboarding est en 4 étapes guidées : identité → type de diabète → objectifs → traitements. L'utilisateur ne refait jamais cet écran.
+    </div>
+    <div class="sd-highlight">
+      <div class="sd-hl-text">Ces données calibrent absolument tout : les alertes, les couleurs vert/orange/rouge, les graphiques HbA1c, et les recommandations alimentaires personnalisées.</div>
+    </div>
+    <div class="field-list">
+      <div class="fl-title">Tous les champs à remplir (4 étapes)</div>
+      <div class="fl-item"><div class="fl-icon">🩺</div><div><div class="fl-name">Type de diabète</div><div class="fl-hint">Sélection parmi Type 1 / Type 2 / Gestationnel</div></div></div>
+      <div class="fl-item"><div class="fl-icon">🎯</div><div><div class="fl-name">HbA1c cible</div><div class="fl-hint">Ex. &lt; 7.0% — fixé par le médecin</div></div></div>
+      <div class="fl-item"><div class="fl-icon">📏</div><div><div class="fl-name">Poids, Taille, Âge</div><div class="fl-hint">Pour calculer IMC et personnaliser les alertes</div></div></div>
+      <div class="fl-item"><div class="fl-icon">💊</div><div><div class="fl-name">Médicament(s)</div><div class="fl-hint">Nom + dosage + fréquence + heure(s) de prise</div></div></div>
+      <div class="fl-item"><div class="fl-icon">👨‍⚕️</div><div><div class="fl-name">Médecin traitant</div><div class="fl-hint">Nom + spécialité — apparaît sur le rapport PDF</div></div></div>
+    </div>
+    <div class="ux-pills">
+      <div class="ux-pill">📋 4 étapes guidées</div>
+      <div class="ux-pill">🎯 Cibles personnalisées</div>
+      <div class="ux-pill">🔒 Saisie unique</div>
+      <div class="ux-pill">🏥 Données médicales</div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════ SCREEN 3 ═══════════════════ -->
+<div class="section-label">
+  <div class="sl-num" style="background:linear-gradient(135deg,#6A1FC0,var(--purple));color:#fff;">3</div>
+  <div class="sl-text">
+    <div class="sl-title">Rappels médicaments + confirmation de prise</div>
+    <div class="sl-sub">L'engagement quotidien — impossible d'ignorer</div>
+  </div>
+  <div class="sl-rule"></div>
+</div>
+
+<div class="section-row">
+  <div class="phones-pair">
+  <div>
+  <div class="pw">
+    <div class="pf">
+      <div class="sc3">
+        <div class="sb" style="background:#0B1220;color:rgba(255,255,255,0.6);">
+          <span>13:02</span><span>⚡ 87%</span>
+        </div>
+        <div class="sc3-overlay">
+          <div class="sc3-time-badge">⏰ Heure de prise — 13:00</div>
+          <div class="sc3-icon-ring" style="font-size:44px;">💊</div>
+          <div class="sc3-med-name">Glipizide</div>
+          <div class="sc3-med-dose">5 mg · Comprimé oral</div>
+          <div class="sc3-instruction">Il est l'heure de prendre votre médicament du midi. N'oubliez pas de le prendre avant le repas.</div>
+          <div class="sc3-card">
+            <div class="sc3-row">
+              <div class="sc3-rl">Moment</div>
+              <div class="sc3-rv">Avant le déjeuner</div>
+            </div>
+            <div class="sc3-row">
+              <div class="sc3-rl">Fréquence</div>
+              <div class="sc3-rv">1× par jour</div>
+            </div>
+            <div class="sc3-row">
+              <div class="sc3-rl">Retard</div>
+              <div class="sc3-rv" style="color:var(--orange);">+2 minutes</div>
+            </div>
+          </div>
+          <div class="sc3-actions">
+            <div class="sc3-take-btn">✓ J'ai pris mon médicament</div>
+            <div class="sc3-snooze-btn" style="display:block;text-align:center;">⏱ Reporter de 15 minutes</div>
+            <div class="sc3-skip-btn">Passer · Je n'ai pas pris cette dose</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="phone-label">Rappel de prise</div>
+  </div>
+  <!-- Second phone: Add medication form -->
+  <div>
+  <div class="pw">
+    <div class="pf">
+      <div class="sc2" style="background:#F0F4FA;">
+        <div class="sc2-header" style="background:linear-gradient(160deg,#1A2332,#6A1FC0);">
+          <div class="sc2-step-lbl">AJOUTER UN MÉDICAMENT</div>
+          <div class="sc2-step-title">Nouveau traitement</div>
+          <div class="sc2-step-sub">Renseignez les informations de prise</div>
+        </div>
+        <div class="sc2-body">
+          <div class="sc2-row">
+            <div class="sc2-field">
+              <div class="sc2-fl">Nom du médicament *</div>
+              <input class="sc2-fi active" placeholder="Ex: Glipizide..." readonly>
+            </div>
+          </div>
+          <div class="sc2-row">
+            <div class="sc2-field">
+              <div class="sc2-fl">Dosage *</div>
+              <input class="sc2-fi" placeholder="Ex: 5 mg" readonly>
+            </div>
+            <div class="sc2-field">
+              <div class="sc2-fl">Forme</div>
+              <input class="sc2-fi" value="Comprimé" readonly>
+            </div>
+          </div>
+          <div class="sc2-sep">Fréquence de prise</div>
+          <div style="display:flex;gap:8px;margin-bottom:14px;">
+            <div style="flex:1;background:#EEF5FF;border:1.5px solid var(--blue);border-radius:12px;padding:10px;text-align:center;font-size:13px;font-weight:700;color:var(--blue);">1× / jour</div>
+            <div style="flex:1;background:#fff;border:1.5px solid #E0E8F0;border-radius:12px;padding:10px;text-align:center;font-size:13px;font-weight:600;color:#9AAAB8;">2× / jour</div>
+            <div style="flex:1;background:#fff;border:1.5px solid #E0E8F0;border-radius:12px;padding:10px;text-align:center;font-size:13px;font-weight:600;color:#9AAAB8;">3× / jour</div>
+          </div>
+          <div class="sc2-row">
+            <div class="sc2-field">
+              <div class="sc2-fl">Heure de prise *</div>
+              <input class="sc2-fi" value="13:00" readonly>
+            </div>
+            <div class="sc2-field">
+              <div class="sc2-fl">Moment</div>
+              <input class="sc2-fi" value="Avant repas" readonly>
+            </div>
+          </div>
+          <div class="sc2-sep">Instructions spéciales</div>
+          <div style="width:100%;background:#fff;border:1.5px dashed #E0E8F0;border-radius:12px;padding:12px 14px;font-size:13px;color:#9AAAB8;margin-bottom:8px;">Note du médecin (optionnel)...</div>
+          <div style="background:var(--purple-lt);border-radius:10px;padding:8px 12px;font-size:11px;color:var(--purple);font-weight:600;">📲 Un rappel sera créé automatiquement à 13:00 chaque jour</div>
+        </div>
+        <div class="sc2-footer">
+          <div style="display:block;text-align:center;padding:17px;border-radius:16px;background:linear-gradient(135deg,#6A1FC0,var(--purple));color:#fff;font-size:16px;font-weight:800;">+ Ajouter ce médicament</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="phone-label">Formulaire ajout méd.</div>
+  </div>
+  </div><!-- /phones-pair -->
+
+  <div class="section-desc">
+    <div class="sd-badge">💊 VALEUR MÉDICALE DIRECTE</div>
+    <div class="sd-title">Un oubli de dose<br>peut être dangereux.</div>
+    <div class="sd-body">
+      Pour un diabétique sous Metformin ou Glipizide, oublier une dose entraîne des variations glycémiques significatives. Ce n'est pas juste un rappel push — c'est une confirmation médicale avec traçabilité.<br><br>
+      L'écran s'affiche en plein écran, impossible à ignorer accidentellement. Trois options claires : pris, reporter, ou skipper (avec enregistrement du manqué).
+    </div>
+    <div class="sd-highlight">
+      <div class="sd-hl-text">Chaque prise manquée est enregistrée dans l'historique et apparaît dans le rapport PDF. Le médecin voit exactement l'adhérence sur 4 semaines.</div>
+    </div>
+    <div class="field-list">
+      <div class="fl-title">Ce que l'utilisateur saisit (une seule fois)</div>
+      <div class="fl-item"><div class="fl-icon">💊</div><div><div class="fl-name">Nom du médicament</div><div class="fl-hint">Ex. Metformin, Glipizide, Insuline Basal</div></div></div>
+      <div class="fl-item"><div class="fl-icon">⚖️</div><div><div class="fl-name">Dosage</div><div class="fl-hint">Ex. 500 mg, 5 mg, 24 unités</div></div></div>
+      <div class="fl-item"><div class="fl-icon">🔁</div><div><div class="fl-name">Fréquence</div><div class="fl-hint">1× / jour, 2× / jour, 3× / jour</div></div></div>
+      <div class="fl-item"><div class="fl-icon">🕐</div><div><div class="fl-name">Heure(s) de prise</div><div class="fl-hint">Ex. 08:00 et 20:00 pour 2× par jour</div></div></div>
+      <div class="fl-item"><div class="fl-icon">🍽️</div><div><div class="fl-name">Moment de prise</div><div class="fl-hint">Avant repas / Après repas / À jeun</div></div></div>
+    </div>
+    <div class="ux-pills">
+      <div class="ux-pill">📲 Plein écran</div>
+      <div class="ux-pill">⏱ Snooze 15 min</div>
+      <div class="ux-pill">📊 Traçabilité des oublis</div>
+      <div class="ux-pill">🚨 Alerte si manqué</div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════ SCREEN 4 ═══════════════════ -->
+<div class="section-label">
+  <div class="sl-num" style="background:linear-gradient(135deg,#C0392B,var(--red));color:#fff;">4</div>
+  <div class="sl-text">
+    <div class="sl-title">Alertes glycémiques automatiques</div>
+    <div class="sl-sub">Hypo / hyperglycémie détectée — action immédiate</div>
+  </div>
+  <div class="sl-rule"></div>
+</div>
+
+<div class="section-row reverse">
+  <div class="phones-pair">
+  <!-- Config screen -->
+  <div>
+  <div class="pw">
+    <div class="pf">
+      <div class="sc2" style="background:#F0F4FA;">
+        <div class="sc2-header" style="background:linear-gradient(160deg,#5C1A15,#C0392B);">
+          <div class="sc2-step-lbl">CONFIGURATION DES ALERTES</div>
+          <div class="sc2-step-title">Seuils glycémiques</div>
+          <div class="sc2-step-sub">Personnalisez vos limites d'alerte</div>
+        </div>
+        <div class="sc2-body">
+          <div class="sc2-sep" style="color:var(--red);">🔴 Alerte Hyperglycémie</div>
+          <div class="sc2-row">
+            <div class="sc2-field">
+              <div class="sc2-fl">Seuil d'alerte (mg/dL)</div>
+              <input class="sc2-fi" style="border-color:var(--red);color:var(--red);font-weight:800;" value="180 mg/dL" readonly>
+            </div>
+          </div>
+          <div style="background:var(--red-lt);border-radius:10px;padding:8px 12px;font-size:11px;color:var(--red);font-weight:600;margin-bottom:14px;">⚠️ Alerter si glycémie &gt; 180 mg/dL</div>
+          <div class="sc2-sep" style="color:var(--blue);">🔵 Alerte Hypoglycémie</div>
+          <div class="sc2-row">
+            <div class="sc2-field">
+              <div class="sc2-fl">Seuil d'alerte (mg/dL)</div>
+              <input class="sc2-fi" style="border-color:var(--blue);color:var(--blue);font-weight:800;" value="70 mg/dL" readonly>
+            </div>
+          </div>
+          <div style="background:var(--blue-lt);border-radius:10px;padding:8px 12px;font-size:11px;color:var(--blue);font-weight:600;margin-bottom:14px;">⚠️ Alerter si glycémie &lt; 70 mg/dL</div>
+          <div class="sc2-sep">🟡 Plage cible normale</div>
+          <div class="sc2-row">
+            <div class="sc2-field">
+              <div class="sc2-fl">Minimum (mg/dL)</div>
+              <input class="sc2-fi" value="70 mg/dL" readonly>
+            </div>
+            <div class="sc2-field">
+              <div class="sc2-fl">Maximum (mg/dL)</div>
+              <input class="sc2-fi" value="120 mg/dL" readonly>
+            </div>
+          </div>
+          <div class="sc2-sep">🔔 Type de notification</div>
+          <div style="display:flex;flex-direction:column;gap:8px;">
+            <div style="display:flex;align-items:center;justify-content:space-between;background:#fff;border-radius:12px;padding:12px 14px;">
+              <div><div style="font-size:13px;font-weight:600;color:#1A2332;">Notification push</div><div style="font-size:11px;color:#9AAAB8;">Sur l'appareil</div></div>
+              <div style="width:42px;height:24px;border-radius:12px;background:var(--green);position:relative;"><div style="width:16px;height:16px;background:#fff;border-radius:50%;position:absolute;top:4px;left:22px;"></div></div>
+            </div>
+            <div style="display:flex;align-items:center;justify-content:space-between;background:#fff;border-radius:12px;padding:12px 14px;">
+              <div><div style="font-size:13px;font-weight:600;color:#1A2332;">Son d'urgence</div><div style="font-size:11px;color:#9AAAB8;">Pour les valeurs critiques</div></div>
+              <div style="width:42px;height:24px;border-radius:12px;background:var(--green);position:relative;"><div style="width:16px;height:16px;background:#fff;border-radius:50%;position:absolute;top:4px;left:22px;"></div></div>
+            </div>
+          </div>
+        </div>
+        <div class="sc2-footer">
+          <div style="display:block;text-align:center;padding:17px;border-radius:16px;background:linear-gradient(135deg,#C0392B,var(--red));color:#fff;font-size:16px;font-weight:800;">Sauvegarder les seuils</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="phone-label">Config. des seuils</div>
+  </div>
+  <!-- Alert screen -->
+  <div>
+  <div class="pw">
+    <div class="pf">
+      <div class="sc4">
+        <div class="sc4-alert-bar">
+          <div class="sc4-ab-icon">🚨</div>
+          <div class="sc4-ab-text">ALERTE — Hyperglycémie détectée</div>
+          <div class="sc4-ab-badge">URGENT</div>
+        </div>
+        <div class="sc4-body">
+          <div class="sc4-hero">
+            <div class="sc4-hero-lbl">Glycémie actuelle</div>
+            <div style="display:flex;align-items:baseline;justify-content:center;gap:8px;">
+              <div class="sc4-hero-val">156</div>
+              <div class="sc4-hero-unit">mg/dL</div>
+            </div>
+            <div class="sc4-hero-target">Cible personnalisée : 70 – 120 mg/dL</div>
+            <div class="sc4-hero-badge">⚠️ 30% au-dessus de la cible</div>
+          </div>
+          <div class="sc4-info-card">
+            <div class="sc4-ic-title">Recommandations immédiates</div>
+            <div class="sc4-ic-row">
+              <div class="sc4-ic-dot"></div>
+              <div class="sc4-ic-text">Évitez les glucides et sucres rapides pour les 2 prochaines heures.</div>
+            </div>
+            <div class="sc4-ic-row">
+              <div class="sc4-ic-dot" style="background:var(--blue);"></div>
+              <div class="sc4-ic-text">Buvez de l'eau et pratiquez une légère activité physique si possible.</div>
+            </div>
+            <div class="sc4-ic-row">
+              <div class="sc4-ic-dot" style="background:var(--red);"></div>
+              <div class="sc4-ic-text">Si la valeur dépasse 200 mg/dL, contactez votre médecin.</div>
+            </div>
+          </div>
+          <div class="sc4-info-card" style="display:flex;justify-content:space-between;align-items:center;padding:14px 20px;">
+            <div>
+              <div style="font-size:12px;color:rgba(255,255,255,0.35);font-weight:600;margin-bottom:3px;">TENDANCE</div>
+              <div style="font-size:15px;font-weight:700;color:var(--orange);">↑ En hausse depuis 2h</div>
+            </div>
+            <div style="text-align:right;">
+              <div style="font-size:12px;color:rgba(255,255,255,0.35);font-weight:600;margin-bottom:3px;">DERNIER REPAS</div>
+              <div style="font-size:15px;font-weight:700;color:#fff;">Riz blanc · 12:30</div>
+            </div>
+          </div>
+          <div class="sc4-actions">
+            <div class="sc4-note-btn" style="display:flex;align-items:center;justify-content:center;gap:6px;">📝 Ajouter une note</div>
+            <div class="sc4-dismiss-btn" style="display:flex;align-items:center;justify-content:center;">Fermer</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="phone-label">Alerte déclenchée</div>
+  </div>
+  </div><!-- /phones-pair -->
+
+  <div class="section-desc">
+    <div class="sd-badge" style="border-color:rgba(231,76,60,0.4);color:var(--red);background:rgba(231,76,60,0.08);">🚨 SÉCURITÉ MÉDICALE</div>
+    <div class="sd-title">Ce qui justifie<br>le mot "médical".</div>
+    <div class="sd-body">
+      Une alerte glycémique n'est pas une notification banale. Détecter une hypoglycémie (< 70 mg/dL) peut prévenir un malaise. Détecter une hyperglycémie persistante peut éviter une crise.<br><br>
+      L'alerte se déclenche automatiquement dès qu'une lecture enregistrée dépasse les seuils personnalisés du profil médical. Pas de configuration manuelle nécessaire.
+    </div>
+    <div class="sd-highlight" style="border-color:var(--red);">
+      <div class="sd-hl-text">L'alerte affiche aussi la tendance (en hausse / stable / en baisse) et le dernier repas enregistré, pour que l'utilisateur comprenne immédiatement la cause probable.</div>
+    </div>
+    <div class="field-list">
+      <div class="fl-title">Ce que l'utilisateur configure</div>
+      <div class="fl-item"><div class="fl-icon">🔴</div><div><div class="fl-name">Seuil hyperglycémie</div><div class="fl-hint">Valeur max avant alerte — ex. 180 mg/dL</div></div></div>
+      <div class="fl-item"><div class="fl-icon">🔵</div><div><div class="fl-name">Seuil hypoglycémie</div><div class="fl-hint">Valeur min avant alerte — ex. 70 mg/dL</div></div></div>
+      <div class="fl-item"><div class="fl-icon">🎯</div><div><div class="fl-name">Plage cible (min / max)</div><div class="fl-hint">Ex. 70 – 120 mg/dL selon prescrit médecin</div></div></div>
+      <div class="fl-item"><div class="fl-icon">🔔</div><div><div class="fl-name">Type de notification</div><div class="fl-hint">Push / son d'urgence / vibration</div></div></div>
+    </div>
+    <div class="ux-pills">
+      <div class="ux-pill">⚡ Déclenchement instantané</div>
+      <div class="ux-pill">📈 Tendance en temps réel</div>
+      <div class="ux-pill">🥗 Lien avec le repas</div>
+      <div class="ux-pill">🎯 Seuils personnalisés</div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════ SCREEN 5 ═══════════════════ -->
+<div class="section-label">
+  <div class="sl-num" style="background:linear-gradient(135deg,#22548F,var(--purple));color:#fff;">5</div>
+  <div class="sl-text">
+    <div class="sl-title">Export PDF rapport médecin</div>
+    <div class="sl-sub">Le différenciateur — ce qui fidélise sur le long terme</div>
+  </div>
+  <div class="sl-rule"></div>
+</div>
+
+<div class="section-row">
+  <div class="phones-pair">
+  <div>
+  <div class="pw">
+    <div class="pf">
+      <div class="sc5">
+        <div class="sc5-header">
+          <div class="sc5-hl">RAPPORT MÉDICAL EXPORTABLE</div>
+          <div class="sc5-htitle">Bilan pour le médecin</div>
+          <div class="sc5-hsub">Générez un PDF complet pour votre consultation</div>
+        </div>
+        <div class="sc5-body">
+          <div class="sc5-period">
+            <div class="sc5-pl">Période couverte</div>
+            <div class="sc5-segs">
+              <div class="sc5-seg">7 jours</div>
+              <div class="sc5-seg active">1 mois</div>
+              <div class="sc5-seg">3 mois</div>
+            </div>
+          </div>
+          <div class="sc5-preview">
+            <div class="sc5-preview-header">
+              <div class="sc5-pdf-icon">📄</div>
+              <div>
+                <div class="sc5-preview-title">NutriCare+ — Bilan Glycémique</div>
+                <div class="sc5-preview-sub">Mars 13 – Avril 13, 2026 · Wilfried F.</div>
+              </div>
+            </div>
+            <div class="sc5-mini-report">
+              <div class="sc5-mr-title">Résumé inclus dans le PDF</div>
+              <div class="sc5-mr-row"><div class="sc5-mr-lbl">Glycémie moyenne</div><div class="sc5-mr-val">118 mg/dL</div></div>
+              <div class="sc5-mr-row"><div class="sc5-mr-lbl">Temps dans la cible</div><div class="sc5-mr-val" style="color:var(--green);">74%</div></div>
+              <div class="sc5-mr-row"><div class="sc5-mr-lbl">HbA1c estimée</div><div class="sc5-mr-val" style="color:var(--purple);">6.8%</div></div>
+              <div class="sc5-mr-row"><div class="sc5-mr-lbl">Adhérence médicaments</div><div class="sc5-mr-val">93%</div></div>
+              <div class="sc5-mr-row" style="margin-bottom:0;"><div class="sc5-mr-lbl">Lectures enregistrées</div><div class="sc5-mr-val">187 lectures</div></div>
+            </div>
+          </div>
+          <div class="sc5-includes">
+            <div class="sc5-il">Inclure dans le rapport</div>
+            <div class="sc5-check-row"><div class="sc5-chk">✓</div><div class="sc5-chk-lbl">Courbes glycémiques journalières</div></div>
+            <div class="sc5-check-row"><div class="sc5-chk">✓</div><div class="sc5-chk-lbl">Tendance HbA1c mensuelle</div></div>
+            <div class="sc5-check-row"><div class="sc5-chk">✓</div><div class="sc5-chk-lbl">Historique médicaments &amp; oublis</div></div>
+            <div class="sc5-check-row"><div class="sc5-chk off">✓</div><div class="sc5-chk-lbl" style="color:#9AAAB8;">Journal alimentaire complet</div></div>
+          </div>
+        </div>
+        <div class="sc5-footer">
+          <div class="sc5-gen-btn">📄 Générer et télécharger le PDF</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="phone-label">Paramètres rapport</div>
+  </div>
+  <!-- Second phone: generating / preview -->
+  <div>
+  <div class="pw">
+    <div class="pf">
+      <div class="sc2" style="background:#F0F4FA;">
+        <div class="sc2-header" style="background:linear-gradient(160deg,#22548F,#8B44D4);">
+          <div class="sc2-step-lbl">RAPPORT PDF — PRÊT</div>
+          <div class="sc2-step-title">Bilan médical généré</div>
+          <div class="sc2-step-sub">1 mois · Mars 13 – Avril 13, 2026</div>
+        </div>
+        <div class="sc2-body">
+          <!-- Mini PDF preview -->
+          <div style="background:#fff;border-radius:14px;padding:16px;margin-bottom:14px;box-shadow:0 2px 12px rgba(0,0,0,0.06);">
+            <div style="border-bottom:3px solid var(--blue);padding-bottom:10px;margin-bottom:12px;">
+              <div style="font-size:14px;font-weight:800;color:#1A2332;">NutriCare+ — Rapport Médical</div>
+              <div style="font-size:11px;color:#9AAAB8;margin-top:2px;">Patient : Wilfried Fomekong · Type 2</div>
+              <div style="font-size:11px;color:#9AAAB8;">Médecin : Dr. Martin — Endocrinologie</div>
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px;">
+              <div style="background:#EEF5FF;border-radius:8px;padding:8px;text-align:center;"><div style="font-size:16px;font-weight:800;color:var(--blue);">118</div><div style="font-size:9px;color:#9AAAB8;">Moy. mg/dL</div></div>
+              <div style="background:#E8FBF2;border-radius:8px;padding:8px;text-align:center;"><div style="font-size:16px;font-weight:800;color:var(--green);">74%</div><div style="font-size:9px;color:#9AAAB8;">Dans la cible</div></div>
+              <div style="background:#F3ECFC;border-radius:8px;padding:8px;text-align:center;"><div style="font-size:16px;font-weight:800;color:var(--purple);">6.8%</div><div style="font-size:9px;color:#9AAAB8;">HbA1c est.</div></div>
+              <div style="background:#E8FBF2;border-radius:8px;padding:8px;text-align:center;"><div style="font-size:16px;font-weight:800;color:var(--green);">93%</div><div style="font-size:9px;color:#9AAAB8;">Adhérence</div></div>
+            </div>
+            <div style="height:40px;background:linear-gradient(90deg,rgba(74,144,226,0.1),rgba(46,204,113,0.1));border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:10px;color:#9AAAB8;">📊 Courbe glycémique sur 30 jours</div>
+          </div>
+          <!-- Share options -->
+          <div style="background:#fff;border-radius:14px;padding:14px;margin-bottom:12px;box-shadow:0 2px 12px rgba(0,0,0,0.06);">
+            <div class="sc2-sep" style="margin-top:0;">Partager le rapport</div>
+            <div style="display:flex;flex-direction:column;gap:8px;">
+              <div style="display:flex;align-items:center;gap:10px;padding:10px 12px;background:#EEF5FF;border-radius:10px;"><span>📩</span><div style="font-size:13px;font-weight:600;color:var(--blue);">Envoyer par email au médecin</div></div>
+              <div style="display:flex;align-items:center;gap:10px;padding:10px 12px;background:#F0F4FA;border-radius:10px;"><span>💾</span><div style="font-size:13px;font-weight:600;color:#1A2332;">Télécharger (PDF)</div></div>
+              <div style="display:flex;align-items:center;gap:10px;padding:10px 12px;background:#F0F4FA;border-radius:10px;"><span>🖨️</span><div style="font-size:13px;font-weight:600;color:#1A2332;">Imprimer</div></div>
+            </div>
+          </div>
+          <div style="background:var(--green-lt);border-radius:10px;padding:10px 14px;font-size:12px;color:var(--green-dk);font-weight:600;">✅ 187 lectures · 30 repas · 4 semaines de données</div>
+        </div>
+        <div class="sc2-footer">
+          <div style="display:block;text-align:center;padding:17px;border-radius:16px;background:linear-gradient(135deg,#22548F,var(--purple));color:#fff;font-size:15px;font-weight:800;">📧 Envoyer à Dr. Martin</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="phone-label">PDF généré</div>
+  </div>
+  </div><!-- /phones-pair -->
+
+  <div class="section-desc">
+    <div class="sd-badge" style="border-color:rgba(139,68,212,0.4);color:var(--purple);background:rgba(139,68,212,0.08);">🏆 DIFFÉRENCIATEUR CLEF</div>
+    <div class="sd-title">Ce qui donne<br>une vraie utilité pro.</div>
+    <div class="sd-body">
+      Arriver en consultation avec un bilan PDF de 4 semaines — glycémies, médicaments, tendance HbA1c — c'est le moment où l'utilisateur comprend la valeur réelle de l'app. Il ne la désinstallera plus.<br><br>
+      Le rapport est généré en un clic. L'utilisateur choisit la période et les sections, et télécharge un document professionnel lisible par n'importe quel médecin.
+    </div>
+    <div class="sd-highlight" style="border-color:var(--purple);">
+      <div class="sd-hl-text">C'est aussi la feature qui crée la boucle de rétention la plus forte : "Je dois tenir à jour mes données pour avoir un bon rapport à montrer à mon médecin dans 3 semaines."</div>
+    </div>
+    <div class="field-list">
+      <div class="fl-title">Ce que l'utilisateur choisit</div>
+      <div class="fl-item"><div class="fl-icon">📅</div><div><div class="fl-name">Période du rapport</div><div class="fl-hint">7 jours / 1 mois / 3 mois</div></div></div>
+      <div class="fl-item"><div class="fl-icon">☑️</div><div><div class="fl-name">Sections à inclure</div><div class="fl-hint">Courbes glycémiques, HbA1c, médicaments, nutrition</div></div></div>
+      <div class="fl-item"><div class="fl-icon">📧</div><div><div class="fl-name">Mode de partage</div><div class="fl-hint">Email médecin / Télécharger PDF / Imprimer</div></div></div>
+    </div>
+    <div style="background:rgba(139,68,212,0.08);border:1px solid rgba(139,68,212,0.2);border-radius:12px;padding:12px 16px;margin-top:16px;">
+      <div style="font-size:12px;font-weight:700;color:var(--purple);margin-bottom:4px;">📌 Les données du rapport viennent entièrement de ce que l'utilisateur a saisi</div>
+      <div style="font-size:12px;color:rgba(255,255,255,0.4);line-height:1.6;">Glycémies, médicaments, repas. Si l'utilisateur ne log pas, le rapport est vide. C'est la motivation n°1 pour utiliser l'app chaque jour.</div>
+    </div>
+    <div class="ux-pills">
+      <div class="ux-pill">📋 Bilan professionnel</div>
+      <div class="ux-pill">📊 Courbes et tableaux</div>
+      <div class="ux-pill">🔄 Rétention long terme</div>
+      <div class="ux-pill">🩺 Lu par le médecin</div>
+    </div>
+  </div>
+</div>
+
+<div class="page-footer">
+  <strong>NutriCare+</strong> · Projet Étudiant 2026 · Wilfried Fomekong · fomekongwilfried06@gmail.com
+</div>
+
+</body>
+</html>

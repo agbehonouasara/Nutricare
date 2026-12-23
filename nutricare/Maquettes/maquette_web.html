@@ -1,0 +1,821 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NutriCare+ — Application Bureau</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --blue:#4A90E2;--blue-dk:#22548F;--blue-lt:#EEF5FF;
+  --green:#2ECC71;--green-dk:#11A04F;--green-lt:#E8FBF2;
+  --red:#E74C3C;--red-lt:#FDECEA;
+  --orange:#F49C12;--orange-lt:#FFF3E0;
+  --purple:#8B44D4;--purple-lt:#F3ECFC;
+  --bg:#F0F4FA;--sidebar:#1A2332;--sidebar2:#222E42;
+  --dark:#1A2332;--mid:#5A6B7C;--light:#9AAAB8;
+  --ice:#E1EEFF;--soft:#EEF2FA;--white:#fff;
+  --card-shadow:0 2px 12px rgba(25,51,128,0.08);
+  --card-shadow-lg:0 4px 24px rgba(25,51,128,0.12);
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Inter',-apple-system,sans-serif;background:var(--bg);color:var(--dark);height:100vh;overflow:hidden;}
+
+/* ─── APP SHELL ─────────────────────────────────────────────────────── */
+#app{display:flex;height:100vh;overflow:hidden;}
+
+/* ─── SIDEBAR ───────────────────────────────────────────────────────── */
+#sidebar{width:230px;background:var(--sidebar);display:flex;flex-direction:column;flex-shrink:0;overflow:hidden;}
+.s-logo{padding:24px 20px 20px;display:flex;align-items:center;gap:12px;border-bottom:1px solid rgba(255,255,255,0.07);}
+.s-logo-icon{width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,var(--blue-dk),var(--blue));display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:800;color:#fff;flex-shrink:0;}
+.s-logo-name{font-size:16px;font-weight:800;color:#fff;}
+.s-logo-sub{font-size:10px;color:rgba(255,255,255,0.4);margin-top:1px;}
+.s-nav{flex:1;padding:12px 10px;overflow-y:auto;}
+.s-section{font-size:10px;font-weight:600;color:rgba(255,255,255,0.3);letter-spacing:0.8px;padding:16px 10px 6px;text-transform:uppercase;}
+.s-item{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:10px;cursor:pointer;margin-bottom:2px;transition:all 0.15s;color:rgba(255,255,255,0.6);font-size:13.5px;font-weight:500;text-decoration:none;}
+.s-item:hover{background:rgba(255,255,255,0.07);color:rgba(255,255,255,0.9);}
+.s-item.active{background:rgba(74,144,226,0.2);color:#fff;}
+.s-item.active .s-icon{color:var(--blue);}
+.s-icon{font-size:16px;width:20px;text-align:center;flex-shrink:0;}
+.s-badge{margin-left:auto;background:var(--red);color:#fff;border-radius:20px;padding:2px 7px;font-size:10px;font-weight:700;}
+.s-user{padding:16px 20px;border-top:1px solid rgba(255,255,255,0.07);display:flex;align-items:center;gap:10px;}
+.s-avatar{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,var(--blue-dk),var(--blue));display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:#fff;flex-shrink:0;}
+.s-user-name{font-size:13px;font-weight:600;color:#fff;}
+.s-user-sub{font-size:10px;color:rgba(255,255,255,0.4);margin-top:1px;}
+
+/* ─── MAIN ──────────────────────────────────────────────────────────── */
+#main{flex:1;display:flex;flex-direction:column;overflow:hidden;min-width:0;}
+
+/* ─── TOPBAR ────────────────────────────────────────────────────────── */
+.topbar{height:60px;background:#fff;border-bottom:1px solid #E8EDF5;display:flex;align-items:center;padding:0 28px;gap:16px;flex-shrink:0;box-shadow:0 1px 4px rgba(25,51,128,0.05);}
+.topbar-title{font-size:18px;font-weight:700;color:var(--dark);}
+.topbar-right{margin-left:auto;display:flex;align-items:center;gap:12px;}
+.date-chip{background:var(--soft);border-radius:8px;padding:6px 12px;font-size:12px;font-weight:500;color:var(--mid);}
+.topbar-btn{width:36px;height:36px;border-radius:9px;background:var(--soft);display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:16px;}
+.alert-chip{background:var(--orange-lt);border:1px solid rgba(244,156,18,0.25);border-radius:8px;padding:6px 14px;font-size:12px;font-weight:600;color:var(--orange);}
+
+/* ─── SCREEN CONTENT ────────────────────────────────────────────────── */
+.screen{flex:1;overflow-y:auto;padding:24px 28px;display:none;}
+.screen.active{display:block;}
+
+/* ─── GRID HELPERS ──────────────────────────────────────────────────── */
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:18px;}
+.grid-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:18px;}
+.grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;}
+.col-main{grid-column:span 2;}
+.col-side{grid-column:span 1;}
+.dash-layout{display:grid;grid-template-columns:2fr 1fr;gap:18px;}
+.gluc-layout{display:grid;grid-template-columns:1fr 320px;gap:18px;}
+.nutr-layout{display:grid;grid-template-columns:300px 1fr;gap:18px;}
+
+/* ─── CARD ──────────────────────────────────────────────────────────── */
+.card{background:#fff;border-radius:16px;box-shadow:var(--card-shadow);padding:20px;}
+.card-sm{background:#fff;border-radius:14px;box-shadow:var(--card-shadow);padding:16px;}
+.card-title{font-size:14px;font-weight:600;color:var(--dark);margin-bottom:14px;display:flex;align-items:center;gap:8px;}
+.card-sub{font-size:12px;color:var(--light);margin-left:auto;}
+
+/* ─── KPI CARD ──────────────────────────────────────────────────────── */
+.kpi{background:#fff;border-radius:14px;box-shadow:var(--card-shadow);padding:18px 20px;display:flex;flex-direction:column;gap:4px;}
+.kpi-val{font-size:28px;font-weight:800;line-height:1;}
+.kpi-lbl{font-size:12px;color:var(--light);}
+.kpi-unit{font-size:11px;font-weight:600;}
+.kpi-change{font-size:11px;font-weight:600;margin-top:4px;}
+.up{color:var(--orange);} .down{color:var(--green);} .ok{color:var(--green);}
+
+/* ─── HERO GLUCOSE CARD ─────────────────────────────────────────────── */
+.glucose-hero{background:linear-gradient(135deg,#1e4d8a,#4A90E2);border-radius:20px;padding:28px;color:#fff;position:relative;overflow:hidden;box-shadow:0 8px 32px rgba(34,84,143,0.3);}
+.gh-bg1{position:absolute;width:300px;height:300px;border-radius:50%;background:rgba(255,255,255,0.05);top:-80px;right:-60px;}
+.gh-bg2{position:absolute;width:200px;height:200px;border-radius:50%;background:rgba(255,255,255,0.04);bottom:-60px;left:-40px;}
+.gh-label{font-size:13px;font-weight:500;color:rgba(255,255,255,0.8);margin-bottom:8px;}
+.gh-value{font-size:64px;font-weight:800;line-height:1;letter-spacing:-2px;}
+.gh-unit{font-size:18px;font-weight:400;color:rgba(255,255,255,0.8);margin-left:6px;}
+.gh-meta{font-size:12px;color:rgba(255,255,255,0.7);margin-top:6px;}
+.gh-badge{display:inline-block;background:rgba(244,156,18,0.35);border-radius:20px;padding:5px 14px;font-size:12px;font-weight:600;}
+.gh-chart{display:flex;align-items:flex-end;gap:6px;height:60px;margin-top:16px;}
+.gh-bar{flex:1;background:rgba(255,255,255,0.3);border-radius:4px 4px 0 0;}
+.gh-bar.active{background:rgba(255,255,255,0.7);}
+
+/* ─── TABLE ─────────────────────────────────────────────────────────── */
+.tbl{width:100%;border-collapse:collapse;}
+.tbl th{text-align:left;font-size:11px;font-weight:600;color:var(--light);letter-spacing:0.4px;padding:0 12px 10px;border-bottom:1px solid #EEF2F7;}
+.tbl td{padding:12px;font-size:13px;color:var(--dark);border-bottom:1px solid #F5F7FB;}
+.tbl tr:last-child td{border-bottom:none;}
+.tbl tr:hover td{background:#FAFBFF;}
+.val-badge{display:inline-block;padding:3px 10px;border-radius:20px;font-size:11px;font-weight:600;}
+.vb-green{background:var(--green-lt);color:var(--green);}
+.vb-orange{background:var(--orange-lt);color:var(--orange);}
+.vb-red{background:var(--red-lt);color:var(--red);}
+.tl-dot{width:10px;height:10px;border-radius:50%;display:inline-block;margin-right:6px;}
+
+/* ─── PROGRESS BAR ──────────────────────────────────────────────────── */
+.prog{height:8px;background:var(--soft);border-radius:4px;overflow:hidden;}
+.prog-fill{height:100%;border-radius:4px;}
+.macro-row{display:flex;align-items:center;gap:10px;margin-bottom:10px;}
+.macro-lbl{font-size:12px;color:var(--mid);width:56px;flex-shrink:0;}
+.macro-val{font-size:12px;font-weight:700;width:36px;text-align:right;flex-shrink:0;}
+
+/* ─── STAT CHIP ─────────────────────────────────────────────────────── */
+.stat-chip{background:var(--soft);border-radius:10px;padding:14px 16px;text-align:center;}
+.sc-val{font-size:22px;font-weight:800;color:var(--dark);}
+.sc-lbl{font-size:11px;color:var(--light);margin-top:2px;}
+
+/* ─── MED ITEM ──────────────────────────────────────────────────────── */
+.med-item{display:flex;align-items:center;gap:14px;padding:14px 0;border-bottom:1px solid #F0F4FA;}
+.med-item:last-child{border-bottom:none;}
+.med-icon{width:44px;height:44px;border-radius:13px;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;}
+.med-name{font-size:14px;font-weight:600;color:var(--dark);}
+.med-dose{font-size:12px;color:var(--light);margin-top:2px;}
+.med-time{font-size:12px;font-weight:500;color:var(--mid);margin-top:1px;}
+.med-status{margin-left:auto;flex-shrink:0;}
+.pill-btn{display:inline-block;border-radius:20px;padding:6px 16px;font-size:12px;font-weight:700;cursor:pointer;}
+.pb-green{background:var(--green-lt);color:var(--green-dk);}
+.pb-orange{background:var(--orange-lt);color:var(--orange);}
+.pb-blue{background:var(--blue-lt);color:var(--blue-dk);}
+.pb-red{background:var(--red-lt);color:var(--red);}
+
+/* ─── FOOD CARD ─────────────────────────────────────────────────────── */
+.food-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:14px;}
+.food-card{background:#fff;border-radius:16px;box-shadow:var(--card-shadow);overflow:hidden;cursor:pointer;transition:transform 0.15s,box-shadow 0.15s;}
+.food-card:hover{transform:translateY(-2px);box-shadow:var(--card-shadow-lg);}
+.food-emoji-area{height:70px;display:flex;align-items:center;justify-content:center;font-size:36px;position:relative;}
+.food-tl{position:absolute;top:10px;right:12px;width:14px;height:14px;border-radius:50%;}
+.food-info{padding:12px;}
+.food-name{font-size:13px;font-weight:600;color:var(--dark);}
+.food-gi{font-size:11px;color:var(--light);margin-top:2px;}
+.food-cal{font-size:11px;font-weight:700;margin-top:4px;}
+
+/* ─── FORM ──────────────────────────────────────────────────────────── */
+.form-group{margin-bottom:16px;}
+.form-label{font-size:12px;font-weight:600;color:var(--light);letter-spacing:0.4px;margin-bottom:6px;text-transform:uppercase;}
+.form-input{width:100%;padding:12px 14px;border:1.5px solid #E0E8F0;border-radius:12px;font-size:14px;font-family:inherit;color:var(--dark);outline:none;background:#fff;transition:border 0.15s;}
+.form-input:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(74,144,226,0.12);}
+.form-input-sel{border-color:var(--blue);}
+.seg-btns{display:flex;gap:8px;}
+.seg-btn{flex:1;padding:10px;border-radius:10px;border:1.5px solid #E0E8F0;background:#fff;font-size:13px;font-weight:500;color:var(--mid);cursor:pointer;text-align:center;transition:all 0.15s;}
+.seg-btn.sel{background:var(--blue);border-color:var(--blue);color:#fff;font-weight:700;}
+.btn-primary{width:100%;padding:14px;border-radius:12px;background:linear-gradient(135deg,var(--blue),var(--blue-dk));color:#fff;font-size:15px;font-weight:700;border:none;cursor:pointer;box-shadow:0 4px 14px rgba(34,84,143,0.25);}
+.btn-green{background:linear-gradient(135deg,var(--green),var(--green-dk));}
+.btn-outline{background:#fff;border:1.5px solid var(--blue);color:var(--blue);padding:10px 20px;border-radius:10px;font-size:13px;font-weight:600;cursor:pointer;}
+
+/* ─── TIMELINE ──────────────────────────────────────────────────────── */
+.timeline{position:relative;padding-left:20px;}
+.timeline::before{content:'';position:absolute;left:6px;top:0;bottom:0;width:2px;background:#EEF2F7;}
+.tl-item{position:relative;margin-bottom:20px;}
+.tl-dot2{position:absolute;left:-17px;top:2px;width:14px;height:14px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 2px var(--blue);}
+
+/* ─── CHART SVG ─────────────────────────────────────────────────────── */
+.chart-wrap{position:relative;padding-top:10px;}
+
+/* ─── TOGGLE ────────────────────────────────────────────────────────── */
+.toggle{width:48px;height:26px;border-radius:13px;position:relative;cursor:pointer;flex-shrink:0;}
+.toggle-on{background:var(--green);}
+.toggle-off{background:#CBD5E0;}
+.toggle-thumb{width:18px;height:18px;border-radius:50%;background:#fff;position:absolute;top:4px;transition:left 0.15s;box-shadow:0 1px 4px rgba(0,0,0,0.15);}
+.toggle-on .toggle-thumb{left:26px;}.toggle-off .toggle-thumb{left:4px;}
+
+/* ─── SETTINGS ROW ──────────────────────────────────────────────────── */
+.settings-row{display:flex;align-items:center;padding:16px 0;border-bottom:1px solid #F0F4FA;}
+.settings-row:last-child{border-bottom:none;}
+.sr-icon{width:38px;height:38px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:18px;margin-right:14px;flex-shrink:0;}
+.sr-title{font-size:14px;font-weight:600;color:var(--dark);}
+.sr-sub{font-size:12px;color:var(--light);margin-top:1px;}
+.sr-right{margin-left:auto;display:flex;align-items:center;gap:8px;}
+
+/* ─── SECTION HEADER ────────────────────────────────────────────────── */
+.sec-header{display:flex;align-items:center;gap:12px;margin-bottom:18px;}
+.sec-title{font-size:16px;font-weight:700;color:var(--dark);}
+.sec-sub{font-size:12px;color:var(--light);}
+.sec-action{margin-left:auto;background:var(--blue);color:#fff;border:none;border-radius:10px;padding:8px 18px;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit;}
+
+/* ─── SCROLLBAR ─────────────────────────────────────────────────────── */
+::-webkit-scrollbar{width:5px;}::-webkit-scrollbar-track{background:transparent;}::-webkit-scrollbar-thumb{background:#D0D9E8;border-radius:10px;}
+
+/* ─── ALERT BANNER ──────────────────────────────────────────────────── */
+.alert-banner{background:var(--orange-lt);border:1px solid rgba(244,156,18,0.25);border-radius:12px;padding:12px 18px;display:flex;align-items:center;gap:10px;margin-bottom:18px;}
+.alert-banner.red{background:var(--red-lt);border-color:rgba(231,76,60,0.25);}
+
+/* ─── EXPORT BTN ────────────────────────────────────────────────────── */
+.export-btn{display:flex;align-items:center;gap:10px;background:linear-gradient(135deg,var(--blue-dk),var(--purple));color:#fff;border-radius:12px;padding:12px 22px;font-size:14px;font-weight:700;cursor:pointer;border:none;font-family:inherit;box-shadow:0 4px 16px rgba(34,84,143,0.25);}
+</style>
+</head>
+<body>
+<div id="app">
+
+<!-- ══════════════════ SIDEBAR ══════════════════ -->
+<aside id="sidebar">
+  <div class="s-logo">
+    <div class="s-logo-icon">N+</div>
+    <div><div class="s-logo-name">NutriCare+</div><div class="s-logo-sub">Édition Médicale</div></div>
+  </div>
+  <div class="s-nav">
+    <div class="s-section">Principal</div>
+    <div class="s-item active" onclick="nav(this,'dashboard')"><span class="s-icon">🏠</span>Tableau de bord</div>
+    <div class="s-item" onclick="nav(this,'glucose')"><span class="s-icon">🩸</span>Glycémie</div>
+    <div class="s-item" onclick="nav(this,'nutrition')"><span class="s-icon">🥗</span>Nutrition</div>
+    <div class="s-item" onclick="nav(this,'medications')"><span class="s-icon">💊</span>Médicaments<span class="s-badge">1</span></div>
+    <div class="s-item" onclick="nav(this,'statistics')"><span class="s-icon">📊</span>Statistiques</div>
+    <div class="s-section">Ressources</div>
+    <div class="s-item" onclick="nav(this,'food-advice')"><span class="s-icon">💡</span>Conseils alimentaires</div>
+    <div class="s-item" onclick="nav(this,'profile')"><span class="s-icon">👤</span>Profil &amp; Paramètres</div>
+  </div>
+  <div class="s-user">
+    <div class="s-avatar">WF</div>
+    <div><div class="s-user-name">Wilfried F.</div><div class="s-user-sub">Type 2 · HbA1c 6,8 %</div></div>
+  </div>
+</aside>
+
+<!-- ══════════════════ MAIN ══════════════════ -->
+<main id="main">
+  <!-- TOPBAR -->
+  <div class="topbar">
+    <div class="topbar-title" id="page-title">Tableau de bord</div>
+    <div class="topbar-right">
+      <div class="alert-chip">⚡ Glycémie au-dessus de la cible</div>
+      <div class="date-chip">📅 Lundi 13 avril 2026</div>
+      <div class="topbar-btn">🔔</div>
+      <div class="topbar-btn">⚙️</div>
+    </div>
+  </div>
+
+  <!-- ══ SCREEN: DASHBOARD ══ -->
+  <div class="screen active" id="sc-dashboard">
+    <!-- KPI Row -->
+    <div class="grid-4" style="margin-bottom:18px;">
+      <div class="kpi">
+        <div class="kpi-lbl">Glycémie moyenne aujourd'hui</div>
+        <div class="kpi-val" style="color:var(--orange);">118 <span style="font-size:18px;font-weight:400;">mg/dL</span></div>
+        <div class="kpi-change up">↑ +2 vs hier</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-lbl">Temps dans la cible</div>
+        <div class="kpi-val" style="color:var(--green);">74<span style="font-size:18px;">%</span></div>
+        <div class="kpi-change ok">↑ +5 % cette semaine</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-lbl">Calories aujourd'hui</div>
+        <div class="kpi-val" style="color:var(--blue);">1 240 <span style="font-size:18px;font-weight:400;">kcal</span></div>
+        <div class="kpi-change" style="color:var(--light);">sur 1 800 cible</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-lbl">HbA1c (estimée)</div>
+        <div class="kpi-val" style="color:var(--purple);">6,8<span style="font-size:18px;">%</span></div>
+        <div class="kpi-change down">↓ −0,2 vs mois dernier</div>
+      </div>
+    </div>
+
+    <div class="dash-layout">
+      <!-- LEFT COLUMN -->
+      <div>
+        <!-- Alert -->
+        <div class="alert-banner" style="margin-bottom:18px;">
+          <span style="font-size:18px;">⚠️</span>
+          <div><div style="font-weight:600;font-size:13px;color:var(--orange);">Glycémie en hausse au-dessus de la cible</div><div style="font-size:12px;color:var(--mid);margin-top:1px;">Réduisez l'apport en glucides au dîner. Votre dernière mesure était de 126 mg/dL (post-repas).</div></div>
+        </div>
+        <!-- Glucose Hero -->
+        <div class="glucose-hero" style="margin-bottom:18px;">
+          <div class="gh-bg1"></div><div class="gh-bg2"></div>
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;position:relative;">
+            <div>
+              <div class="gh-label">🩸 Glycémie actuelle</div>
+              <div style="display:flex;align-items:baseline;gap:4px;">
+                <div class="gh-value">126</div>
+                <div class="gh-unit">mg/dL</div>
+              </div>
+              <div class="gh-meta">Mesure post-repas · 14:30 · Il y a 45 min</div>
+              <div style="margin-top:14px;"><span class="gh-badge">⚡ Au-dessus de la cible (70–120)</span></div>
+            </div>
+            <div style="text-align:right;">
+              <div style="font-size:12px;color:rgba(255,255,255,0.7);margin-bottom:8px;">Mesures du jour</div>
+              <div class="gh-chart">
+                <div class="gh-bar" style="height:52%;"></div>
+                <div class="gh-bar" style="height:72%;"></div>
+                <div class="gh-bar" style="height:44%;"></div>
+                <div class="gh-bar" style="height:80%;"></div>
+                <div class="gh-bar" style="height:58%;"></div>
+                <div class="gh-bar active" style="height:88%;"></div>
+                <div class="gh-bar" style="height:65%;"></div>
+                <div class="gh-bar" style="height:40%;"></div>
+              </div>
+              <div style="font-size:11px;color:rgba(255,255,255,0.6);margin-top:4px;">8 mesures aujourd'hui</div>
+            </div>
+          </div>
+        </div>
+        <!-- Today's Readings Table -->
+        <div class="card" style="margin-bottom:18px;">
+          <div class="card-title">Mesures du jour <div class="card-sub"><button class="btn-outline" onclick="nav(document.querySelector('[onclick*=glucose]'),\'glucose\')">Tout voir →</button></div></div>
+          <table class="tbl">
+            <thead><tr><th>Heure</th><th>Valeur</th><th>Contexte</th><th>Statut</th><th>Notes</th></tr></thead>
+            <tbody>
+              <tr><td style="color:var(--mid);">07:00</td><td style="font-weight:700;color:var(--green);">98 mg/dL</td><td>À jeun</td><td><span class="val-badge vb-green">Normal</span></td><td style="color:var(--light);">—</td></tr>
+              <tr><td style="color:var(--mid);">09:30</td><td style="font-weight:700;color:var(--orange);">142 mg/dL</td><td>Post-petit-déj</td><td><span class="val-badge vb-orange">Élevée</span></td><td style="color:var(--light);">Flocons &amp; jus</td></tr>
+              <tr><td style="color:var(--mid);">12:00</td><td style="font-weight:700;color:var(--green);">116 mg/dL</td><td>Avant déjeuner</td><td><span class="val-badge vb-green">Normal</span></td><td style="color:var(--light);">—</td></tr>
+              <tr><td style="color:var(--mid);">14:30</td><td style="font-weight:700;color:var(--orange);">126 mg/dL</td><td>Post-déjeuner</td><td><span class="val-badge vb-orange">Légèrement élevée</span></td><td style="color:var(--light);">Salade de poulet</td></tr>
+              <tr><td style="color:var(--mid);">18:00</td><td style="font-weight:700;color:var(--red);">89 mg/dL</td><td>Avant dîner</td><td><span class="val-badge vb-red">Basse</span></td><td style="color:var(--light);">Collation prise</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <!-- Meals Summary -->
+        <div class="card">
+          <div class="card-title">Repas du jour <div class="card-sub">1 240 / 1 800 kcal</div></div>
+          <table class="tbl">
+            <thead><tr><th>Repas</th><th>Heure</th><th>Calories</th><th>Glucides</th><th>Impact IG</th></tr></thead>
+            <tbody>
+              <tr><td style="font-weight:600;">Flocons d'avoine &amp; fruits rouges</td><td style="color:var(--mid);">07:30</td><td>320 kcal</td><td>48 g</td><td><span class="tl-dot" style="background:var(--green);"></span><span style="font-size:12px;color:var(--green);font-weight:600;">IG bas</span></td></tr>
+              <tr><td style="font-weight:600;">Salade de poulet grillé</td><td style="color:var(--mid);">12:45</td><td>480 kcal</td><td>22 g</td><td><span class="tl-dot" style="background:var(--green);"></span><span style="font-size:12px;color:var(--green);font-weight:600;">IG bas</span></td></tr>
+              <tr><td style="font-weight:600;">Pomme (collation)</td><td style="color:var(--mid);">15:30</td><td>95 kcal</td><td>25 g</td><td><span class="tl-dot" style="background:var(--orange);"></span><span style="font-size:12px;color:var(--orange);font-weight:600;">IG moyen</span></td></tr>
+              <tr><td style="color:var(--light);">Dîner (non enregistré)</td><td style="color:var(--light);">—</td><td style="color:var(--light);">—</td><td>—</td><td>—</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- RIGHT COLUMN -->
+      <div style="display:flex;flex-direction:column;gap:18px;">
+        <!-- Quick Actions -->
+        <div class="card-sm">
+          <div class="card-title">Actions rapides</div>
+          <div style="display:flex;flex-direction:column;gap:8px;">
+            <button class="btn-primary" onclick="nav(document.querySelector('[onclick*=glucose]'),\'glucose\')">+ Enregistrer glycémie</button>
+            <button class="btn-primary btn-green" onclick="nav(document.querySelector('[onclick*=nutrition]'),\'nutrition\')" style="margin-top:2px;">+ Enregistrer un repas</button>
+          </div>
+        </div>
+        <!-- Medications -->
+        <div class="card-sm">
+          <div class="card-title">Médicaments du jour</div>
+          <div class="med-item" style="padding:10px 0;">
+            <div class="med-icon" style="background:var(--green-lt);">💊</div>
+            <div><div class="med-name">Metformine 500 mg</div><div class="med-dose">Après le petit-déj · 08:00</div></div>
+            <div class="med-status"><span class="pill-btn pb-green">✓ Pris</span></div>
+          </div>
+          <div class="med-item" style="padding:10px 0;border-color:rgba(244,156,18,0.2);background:var(--orange-lt);border-radius:10px;padding:10px 8px;margin:4px 0;">
+            <div class="med-icon" style="background:rgba(244,156,18,0.2);">⏰</div>
+            <div><div class="med-name">Glipizide 5 mg</div><div class="med-dose" style="color:var(--orange);">À prendre · 13:00</div></div>
+            <div class="med-status"><button class="pill-btn pb-orange" onclick="alert('Pris !')">Prendre</button></div>
+          </div>
+          <div class="med-item" style="padding:10px 0;opacity:0.6;">
+            <div class="med-icon" style="background:var(--soft);">🌙</div>
+            <div><div class="med-name">Metformine 500 mg</div><div class="med-dose">Après le dîner · 20:00</div></div>
+            <div class="med-status"><span class="pill-btn" style="background:var(--soft);color:var(--light);">À venir</span></div>
+          </div>
+        </div>
+        <!-- Weekly Stats -->
+        <div class="card-sm">
+          <div class="card-title">Cette semaine</div>
+          <div class="grid-2" style="gap:8px;">
+            <div class="stat-chip"><div class="sc-val" style="color:var(--blue);">118</div><div class="sc-lbl">Glycémie moy.</div></div>
+            <div class="stat-chip"><div class="sc-val" style="color:var(--green);">74 %</div><div class="sc-lbl">Dans la cible</div></div>
+            <div class="stat-chip"><div class="sc-val" style="color:var(--purple);">6,8 %</div><div class="sc-lbl">HbA1c est.</div></div>
+            <div class="stat-chip"><div class="sc-val" style="color:var(--orange);">1</div><div class="sc-lbl">Doses oubliées</div></div>
+          </div>
+        </div>
+        <!-- Next appointment -->
+        <div class="card-sm" style="background:linear-gradient(135deg,#F3ECFC,#EEF5FF);">
+          <div style="font-size:12px;font-weight:600;color:var(--purple);margin-bottom:4px;">PROCHAIN RENDEZ-VOUS</div>
+          <div style="font-size:15px;font-weight:700;color:var(--dark);">Dr Martin — Endocrinologie</div>
+          <div style="font-size:12px;color:var(--mid);margin-top:4px;">Mardi 21 avril · 10:30</div>
+          <button class="btn-outline" style="margin-top:12px;width:100%;border-color:var(--purple);color:var(--purple);" onclick="nav(document.querySelector('[onclick*=statistics]'),\'statistics\')">Préparer le rapport</button>
+        </div>
+      </div>
+    </div>
+  </div><!-- /dashboard -->
+
+  <!-- ══ SCREEN: GLUCOSE ══ -->
+  <div class="screen" id="sc-glucose">
+    <div class="sec-header">
+      <div><div class="sec-title">Glycémie</div><div class="sec-sub">Suivez, enregistrez et analysez votre taux de glycémie</div></div>
+      <div style="margin-left:auto;display:flex;gap:10px;">
+        <button class="btn-outline">Exporter CSV</button>
+        <button class="sec-action">+ Ajouter une mesure</button>
+      </div>
+    </div>
+    <!-- Stats row -->
+    <div class="grid-4" style="margin-bottom:18px;">
+      <div class="kpi"><div class="kpi-lbl">Moyenne du jour</div><div class="kpi-val" style="color:var(--orange);">118 <span style="font-size:16px;">mg/dL</span></div></div>
+      <div class="kpi"><div class="kpi-lbl">Temps dans la cible</div><div class="kpi-val" style="color:var(--green);">74 %</div></div>
+      <div class="kpi"><div class="kpi-lbl">Mesures aujourd'hui</div><div class="kpi-val" style="color:var(--blue);">8</div></div>
+      <div class="kpi"><div class="kpi-lbl">Plus basse / Plus haute</div><div class="kpi-val" style="font-size:20px;color:var(--dark);">89 <span style="color:var(--light);font-size:14px;">/</span> 142</div></div>
+    </div>
+    <div class="gluc-layout">
+      <!-- LEFT: Chart + Table -->
+      <div>
+        <!-- SVG Line Chart -->
+        <div class="card" style="margin-bottom:18px;">
+          <div class="card-title">Tendance glycémique — Aujourd'hui <div class="card-sub">Cible : 70–120 mg/dL</div></div>
+          <svg viewBox="0 0 700 180" style="width:100%;height:180px;overflow:visible;">
+            <!-- Target zone -->
+            <rect x="40" y="30" width="640" height="72" fill="rgba(46,204,113,0.07)" rx="4"/>
+            <text x="36" y="26" font-size="10" fill="#9AAAB8" text-anchor="end">160</text>
+            <text x="36" y="60" font-size="10" fill="#9AAAB8" text-anchor="end">120</text>
+            <text x="36" y="102" font-size="10" fill="#9AAAB8" text-anchor="end">70</text>
+            <text x="36" y="150" font-size="10" fill="#9AAAB8" text-anchor="end">40</text>
+            <!-- Grid lines -->
+            <line x1="40" y1="60" x2="680" y2="60" stroke="#EEF2F7" stroke-width="1"/>
+            <line x1="40" y1="102" x2="680" y2="102" stroke="#EEF2F7" stroke-width="1"/>
+            <line x1="40" y1="150" x2="680" y2="150" stroke="#EEF2F7" stroke-width="1"/>
+            <!-- Target label -->
+            <text x="684" y="64" font-size="9" fill="rgba(46,204,113,0.7)">120</text>
+            <text x="684" y="106" font-size="9" fill="rgba(46,204,113,0.7)">70</text>
+            <!-- Line path: readings at 98, 142, 116, 126, 89 mapped to SVG coords -->
+            <!-- y = 150 - (val-40)/120 * 110 approximately -->
+            <polyline points="80,118 185,58 290,88 395,76 500,131 605,98" fill="none" stroke="#4A90E2" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+            <!-- Area fill -->
+            <polygon points="80,118 185,58 290,88 395,76 500,131 605,98 605,150 80,150" fill="rgba(74,144,226,0.08)"/>
+            <!-- Dots -->
+            <circle cx="80" cy="118" r="5" fill="var(--green)" stroke="#fff" stroke-width="2"/>
+            <circle cx="185" cy="58" r="5" fill="var(--orange)" stroke="#fff" stroke-width="2"/>
+            <circle cx="290" cy="88" r="5" fill="var(--green)" stroke="#fff" stroke-width="2"/>
+            <circle cx="395" cy="76" r="5" fill="var(--orange)" stroke="#fff" stroke-width="2"/>
+            <circle cx="500" cy="131" r="5" fill="var(--red)" stroke="#fff" stroke-width="2"/>
+            <circle cx="605" cy="98" r="6" fill="var(--blue)" stroke="#fff" stroke-width="2.5"/>
+            <!-- X labels -->
+            <text x="80" y="170" font-size="10" fill="#9AAAB8" text-anchor="middle">7:00</text>
+            <text x="185" y="170" font-size="10" fill="#9AAAB8" text-anchor="middle">9:30</text>
+            <text x="290" y="170" font-size="10" fill="#9AAAB8" text-anchor="middle">12:00</text>
+            <text x="395" y="170" font-size="10" fill="#9AAAB8" text-anchor="middle">14:30</text>
+            <text x="500" y="170" font-size="10" fill="#9AAAB8" text-anchor="middle">18:00</text>
+            <text x="605" y="170" font-size="10" fill="#4A90E2" text-anchor="middle" font-weight="600">Actuel</text>
+          </svg>
+        </div>
+        <!-- Readings Table -->
+        <div class="card">
+          <div class="card-title">Toutes les mesures — 13 avril 2026</div>
+          <table class="tbl">
+            <thead><tr><th>Heure</th><th>Valeur</th><th>Contexte</th><th>Statut</th><th>Action</th></tr></thead>
+            <tbody>
+              <tr><td>07:00</td><td style="font-weight:700;color:var(--green);">98 mg/dL</td><td>À jeun</td><td><span class="val-badge vb-green">Normal</span></td><td><button class="btn-outline" style="padding:4px 10px;font-size:11px;">Modifier</button></td></tr>
+              <tr><td>09:30</td><td style="font-weight:700;color:var(--orange);">142 mg/dL</td><td>Post-petit-déj</td><td><span class="val-badge vb-orange">Élevée</span></td><td><button class="btn-outline" style="padding:4px 10px;font-size:11px;">Modifier</button></td></tr>
+              <tr><td>12:00</td><td style="font-weight:700;color:var(--green);">116 mg/dL</td><td>Avant déjeuner</td><td><span class="val-badge vb-green">Normal</span></td><td><button class="btn-outline" style="padding:4px 10px;font-size:11px;">Modifier</button></td></tr>
+              <tr><td>14:30</td><td style="font-weight:700;color:var(--orange);">126 mg/dL</td><td>Post-déjeuner</td><td><span class="val-badge vb-orange">Légèrement élevée</span></td><td><button class="btn-outline" style="padding:4px 10px;font-size:11px;">Modifier</button></td></tr>
+              <tr><td>18:00</td><td style="font-weight:700;color:var(--red);">89 mg/dL</td><td>Avant dîner</td><td><span class="val-badge vb-red">Basse</span></td><td><button class="btn-outline" style="padding:4px 10px;font-size:11px;">Modifier</button></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <!-- RIGHT: Add form -->
+      <div style="display:flex;flex-direction:column;gap:18px;">
+        <div class="card">
+          <div class="card-title">+ Ajouter une mesure</div>
+          <div class="form-group"><div class="form-label">Valeur glycémique (mg/dL)</div><input class="form-input form-input-sel" type="number" placeholder="Saisir une valeur ex. 118" value="126"></div>
+          <div class="form-group"><div class="form-label">Contexte</div><div class="seg-btns"><div class="seg-btn">À jeun</div><div class="seg-btn sel">Post-repas</div><div class="seg-btn">Sport</div></div></div>
+          <div class="form-group"><div class="form-label">Heure</div><input class="form-input" type="time" value="14:30"></div>
+          <div class="form-group"><div class="form-label">Notes (facultatif)</div><input class="form-input" type="text" placeholder="ex. Après salade de poulet"></div>
+          <button class="btn-primary">Enregistrer la mesure</button>
+        </div>
+        <div class="card-sm">
+          <div class="card-title">Bilan 7 jours</div>
+          <div style="display:flex;gap:4px;align-items:flex-end;height:80px;margin-bottom:8px;">
+            <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;"><div style="flex:1;background:rgba(74,144,226,0.4);border-radius:3px 3px 0 0;width:100%;min-height:30px;"></div><div style="font-size:9px;color:var(--light);">L</div></div>
+            <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;"><div style="flex:0.85;background:rgba(74,144,226,0.4);border-radius:3px 3px 0 0;width:100%;min-height:26px;"></div><div style="font-size:9px;color:var(--light);">M</div></div>
+            <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;"><div style="flex:1.2;background:rgba(244,156,18,0.4);border-radius:3px 3px 0 0;width:100%;min-height:36px;"></div><div style="font-size:9px;color:var(--light);">M</div></div>
+            <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;"><div style="flex:0.8;background:rgba(74,144,226,0.4);border-radius:3px 3px 0 0;width:100%;min-height:24px;"></div><div style="font-size:9px;color:var(--light);">J</div></div>
+            <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;"><div style="flex:1.05;background:rgba(74,144,226,0.4);border-radius:3px 3px 0 0;width:100%;min-height:32px;"></div><div style="font-size:9px;color:var(--light);">V</div></div>
+            <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;"><div style="flex:0.7;background:rgba(46,204,113,0.5);border-radius:3px 3px 0 0;width:100%;min-height:22px;"></div><div style="font-size:9px;color:var(--light);">S</div></div>
+            <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;"><div style="flex:1.1;background:var(--blue);border-radius:3px 3px 0 0;width:100%;min-height:34px;"></div><div style="font-size:9px;color:var(--blue);font-weight:600;">D</div></div>
+          </div>
+          <div style="font-size:12px;color:var(--light);">Moy. hebdo : <strong style="color:var(--dark);">118 mg/dL</strong> · Meilleure : <strong style="color:var(--green);">108</strong> · Pire : <strong style="color:var(--red);">142</strong></div>
+        </div>
+      </div>
+    </div>
+  </div><!-- /glucose -->
+
+  <!-- ══ SCREEN: NUTRITION ══ -->
+  <div class="screen" id="sc-nutrition">
+    <div class="sec-header"><div><div class="sec-title">Suivi nutritionnel</div><div class="sec-sub">Aperçu quotidien des calories et macronutriments</div></div><button class="sec-action">+ Ajouter un repas</button></div>
+    <div class="nutr-layout">
+      <!-- LEFT: Summary -->
+      <div style="display:flex;flex-direction:column;gap:18px;">
+        <div class="card">
+          <div class="card-title">Aperçu des calories</div>
+          <div style="display:flex;align-items:center;justify-content:center;margin:8px 0;">
+            <div style="position:relative;width:140px;height:140px;">
+              <svg viewBox="0 0 100 100" style="width:140px;height:140px;transform:rotate(-90deg);">
+                <circle cx="50" cy="50" r="40" fill="none" stroke="var(--soft)" stroke-width="12"/>
+                <circle cx="50" cy="50" r="40" fill="none" stroke="var(--green)" stroke-width="12" stroke-dasharray="251.2" stroke-dashoffset="78" stroke-linecap="round"/>
+              </svg>
+              <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;">
+                <div style="font-size:22px;font-weight:800;color:var(--dark);">1 240</div>
+                <div style="font-size:11px;color:var(--light);">kcal</div>
+                <div style="font-size:10px;color:var(--green);font-weight:600;">sur 1 800</div>
+              </div>
+            </div>
+          </div>
+          <div style="display:flex;justify-content:space-around;margin-top:8px;">
+            <div style="text-align:center;"><div style="font-size:16px;font-weight:700;color:var(--orange);">142 g</div><div style="font-size:11px;color:var(--light);">Glucides</div></div>
+            <div style="text-align:center;"><div style="font-size:16px;font-weight:700;color:var(--blue);">58 g</div><div style="font-size:11px;color:var(--light);">Protéines</div></div>
+            <div style="text-align:center;"><div style="font-size:16px;font-weight:700;color:var(--green);">34 g</div><div style="font-size:11px;color:var(--light);">Lipides</div></div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-title">Progression des macros</div>
+          <div class="macro-row"><span class="macro-lbl">Glucides</span><div class="prog" style="flex:1;"><div class="prog-fill" style="width:71%;background:var(--orange);"></div></div><span class="macro-val" style="color:var(--orange);">142 g</span></div>
+          <div class="macro-row"><span class="macro-lbl">Protéines</span><div class="prog" style="flex:1;"><div class="prog-fill" style="width:58%;background:var(--blue);"></div></div><span class="macro-val" style="color:var(--blue);">58 g</span></div>
+          <div class="macro-row"><span class="macro-lbl">Lipides</span><div class="prog" style="flex:1;"><div class="prog-fill" style="width:49%;background:var(--green);"></div></div><span class="macro-val" style="color:var(--green);">34 g</span></div>
+          <div class="macro-row"><span class="macro-lbl" style="color:var(--red);">Sucre ⚠️</span><div class="prog" style="flex:1;"><div class="prog-fill" style="width:70%;background:var(--red);"></div></div><span class="macro-val" style="color:var(--red);">28 g</span></div>
+          <div style="font-size:11px;color:var(--orange);background:var(--orange-lt);border-radius:8px;padding:8px 10px;margin-top:8px;">⚠️ Apport en sucre proche de la limite quotidienne (40 g recommandés)</div>
+        </div>
+        <!-- Traffic Light Legend -->
+        <div class="card-sm">
+          <div class="card-title">Feux tricolores alimentaires</div>
+          <div style="display:flex;flex-direction:column;gap:8px;">
+            <div style="display:flex;align-items:center;gap:10px;padding:8px 10px;background:var(--green-lt);border-radius:10px;"><div style="width:14px;height:14px;border-radius:50%;background:var(--green);flex-shrink:0;"></div><div><div style="font-size:12px;font-weight:600;color:var(--green-dk);">Vert — IG bas</div><div style="font-size:11px;color:var(--mid);">À consommer librement — impact minimal</div></div></div>
+            <div style="display:flex;align-items:center;gap:10px;padding:8px 10px;background:var(--orange-lt);border-radius:10px;"><div style="width:14px;height:14px;border-radius:50%;background:var(--orange);flex-shrink:0;"></div><div><div style="font-size:12px;font-weight:600;color:var(--orange);">Orange — IG moyen</div><div style="font-size:11px;color:var(--mid);">À consommer avec modération</div></div></div>
+            <div style="display:flex;align-items:center;gap:10px;padding:8px 10px;background:var(--red-lt);border-radius:10px;"><div style="width:14px;height:14px;border-radius:50%;background:var(--red);flex-shrink:0;"></div><div><div style="font-size:12px;font-weight:600;color:var(--red);">Rouge — IG élevé</div><div style="font-size:11px;color:var(--mid);">À limiter ou éviter</div></div></div>
+          </div>
+        </div>
+      </div>
+      <!-- RIGHT: Meals -->
+      <div>
+        <div class="card" style="margin-bottom:18px;">
+          <div class="card-title">Repas du jour — 13 avril</div>
+          <table class="tbl">
+            <thead><tr><th>Aliment</th><th>Heure</th><th>Calories</th><th>Glucides</th><th>Protéines</th><th>Lipides</th><th>IG</th><th></th></tr></thead>
+            <tbody>
+              <tr><td style="font-weight:600;">🥣 Flocons d'avoine &amp; fruits rouges</td><td>07:30</td><td>320 kcal</td><td>48 g</td><td>8 g</td><td>5 g</td><td><span class="tl-dot" style="background:var(--green);"></span>Bas</td><td><button class="btn-outline" style="padding:3px 8px;font-size:11px;">✎</button></td></tr>
+              <tr><td style="font-weight:600;">🥗 Salade de poulet grillé</td><td>12:45</td><td>480 kcal</td><td>22 g</td><td>42 g</td><td>14 g</td><td><span class="tl-dot" style="background:var(--green);"></span>Bas</td><td><button class="btn-outline" style="padding:3px 8px;font-size:11px;">✎</button></td></tr>
+              <tr><td style="font-weight:600;">🍎 Pomme (collation)</td><td>15:30</td><td>95 kcal</td><td>25 g</td><td>0 g</td><td>0 g</td><td><span class="tl-dot" style="background:var(--orange);"></span>Moyen</td><td><button class="btn-outline" style="padding:3px 8px;font-size:11px;">✎</button></td></tr>
+              <tr><td style="font-weight:600;">🍚 Riz blanc &amp; bœuf</td><td>18:30</td><td>580 kcal</td><td>78 g</td><td>32 g</td><td>16 g</td><td><span class="tl-dot" style="background:var(--orange);"></span>Moyen</td><td><button class="btn-outline" style="padding:3px 8px;font-size:11px;">✎</button></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="card">
+          <div class="card-title">Ajouter un repas</div>
+          <div class="grid-2" style="gap:12px;">
+            <div class="form-group" style="margin-bottom:0;"><div class="form-label">Aliment</div><input class="form-input" type="text" placeholder="Rechercher ou saisir manuellement..."></div>
+            <div class="form-group" style="margin-bottom:0;"><div class="form-label">Heure</div><input class="form-input" type="time" value="18:30"></div>
+            <div class="form-group" style="margin-bottom:0;"><div class="form-label">Portion</div><input class="form-input" type="text" placeholder="ex. 200 g, 1 bol"></div>
+            <div class="form-group" style="margin-bottom:0;"><div class="form-label">Type de repas</div><select class="form-input"><option>Petit-déjeuner</option><option>Déjeuner</option><option>Dîner</option><option selected>Collation</option></select></div>
+          </div>
+          <button class="btn-primary btn-green" style="margin-top:16px;">Ajouter au journal</button>
+        </div>
+      </div>
+    </div>
+  </div><!-- /nutrition -->
+
+  <!-- ══ SCREEN: MEDICATIONS ══ -->
+  <div class="screen" id="sc-medications">
+    <div class="sec-header"><div><div class="sec-title">Médicaments &amp; Rappels</div><div class="sec-sub">Suivi quotidien des médicaments — Lundi 13 avril</div></div><button class="sec-action">+ Ajouter un médicament</button></div>
+    <!-- Progress bar -->
+    <div class="card" style="margin-bottom:18px;background:linear-gradient(135deg,#6A1FC0,#9B49E2);color:#fff;">
+      <div style="display:flex;align-items:center;gap:20px;">
+        <div><div style="font-size:24px;font-weight:800;">2 / 3</div><div style="font-size:13px;color:rgba(255,255,255,0.75);">doses prises aujourd'hui</div></div>
+        <div style="flex:1;"><div style="font-size:12px;color:rgba(255,255,255,0.7);margin-bottom:6px;">Progression du jour</div><div style="height:8px;background:rgba(255,255,255,0.2);border-radius:4px;"><div style="width:66%;height:100%;background:#fff;border-radius:4px;"></div></div></div>
+        <div style="text-align:right;"><div style="font-size:13px;font-weight:600;color:rgba(255,255,255,0.9);">✓ Dans les temps</div><div style="font-size:12px;color:rgba(255,255,255,0.6);">1 dose restante</div></div>
+      </div>
+    </div>
+    <div class="grid-2" style="gap:18px;align-items:start;">
+      <div>
+        <!-- Morning -->
+        <div class="card" style="margin-bottom:18px;">
+          <div class="card-title" style="color:var(--orange);">☀️ Matin — 08:00</div>
+          <div class="med-item"><div class="med-icon" style="background:var(--green-lt);">💊</div><div style="flex:1;"><div class="med-name">Metformine 500 mg</div><div class="med-dose">Après le petit-déj · 2 fois par jour</div><div class="med-time">✓ Prise à 08:14</div></div><span class="pill-btn pb-green">Pris</span></div>
+          <div class="med-item"><div class="med-icon" style="background:var(--green-lt);">🌞</div><div style="flex:1;"><div class="med-name">Vitamine D3 1000 UI</div><div class="med-dose">Avec de l'eau · 1 fois par jour</div><div class="med-time">✓ Prise à 08:16</div></div><span class="pill-btn pb-green">Pris</span></div>
+        </div>
+        <!-- Afternoon -->
+        <div class="card" style="margin-bottom:18px;border:1.5px solid rgba(244,156,18,0.3);">
+          <div class="card-title" style="color:var(--orange);">🌤️ Après-midi — À PRENDRE</div>
+          <div class="alert-banner" style="margin-bottom:14px;"><span>⏰</span><div style="font-size:12px;font-weight:600;color:var(--orange);">Glipizide à prendre maintenant — 13:00</div></div>
+          <div class="med-item" style="border:none;"><div class="med-icon" style="background:var(--orange-lt);">💊</div><div style="flex:1;"><div class="med-name">Glipizide 5 mg</div><div class="med-dose">Avant le déjeuner · 1 fois par jour</div><div class="med-time" style="color:var(--orange);">Prévu : 13:00 (en retard de 1 h)</div></div><div style="display:flex;flex-direction:column;gap:6px;"><button class="pill-btn pb-orange" onclick="alert('Marqué comme pris !')">Prendre</button><button class="pill-btn" style="background:var(--soft);color:var(--mid);">Reporter 15 min</button></div></div>
+        </div>
+        <!-- Evening -->
+        <div class="card">
+          <div class="card-title" style="color:var(--mid);">🌙 Soir — 20:00</div>
+          <div class="med-item"><div class="med-icon" style="background:var(--soft);opacity:0.7;">💊</div><div style="flex:1;opacity:0.7;"><div class="med-name">Metformine 500 mg</div><div class="med-dose">Après le dîner · 2 fois par jour</div><div class="med-time">Prévu : 20:00</div></div><span class="pill-btn" style="background:var(--soft);color:var(--light);">À venir</span></div>
+        </div>
+      </div>
+      <!-- RIGHT -->
+      <div style="display:flex;flex-direction:column;gap:18px;">
+        <div class="card">
+          <div class="card-title">Liste des médicaments</div>
+          <table class="tbl">
+            <thead><tr><th>Médicament</th><th>Dose</th><th>Fréquence</th><th>Statut</th></tr></thead>
+            <tbody>
+              <tr><td style="font-weight:600;">Metformine</td><td>500 mg</td><td>2 fois par jour</td><td><span class="val-badge vb-green">Actif</span></td></tr>
+              <tr><td style="font-weight:600;">Glipizide</td><td>5 mg</td><td>1 fois par jour</td><td><span class="val-badge vb-green">Actif</span></td></tr>
+              <tr><td style="font-weight:600;">Vitamine D3</td><td>1000 UI</td><td>1 fois par jour</td><td><span class="val-badge vb-green">Actif</span></td></tr>
+              <tr><td style="font-weight:600;">Insuline (Basale)</td><td>24 unités</td><td>1 fois par jour</td><td><span class="val-badge vb-green">Actif</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="card-sm">
+          <div class="card-title">Observance cette semaine</div>
+          <div style="display:flex;gap:6px;margin-bottom:12px;">
+            <div style="flex:1;text-align:center;"><div style="font-size:18px;font-weight:800;color:var(--green);">93 %</div><div style="font-size:10px;color:var(--light);">Observance</div></div>
+            <div style="flex:1;text-align:center;"><div style="font-size:18px;font-weight:800;color:var(--orange);">1</div><div style="font-size:10px;color:var(--light);">Dose oubliée</div></div>
+            <div style="flex:1;text-align:center;"><div style="font-size:18px;font-weight:800;color:var(--blue);">15</div><div style="font-size:10px;color:var(--light);">Doses prises</div></div>
+          </div>
+          <div style="font-size:12px;color:var(--orange);background:var(--orange-lt);border-radius:8px;padding:8px 10px;">Oubli : Glipizide mercredi (13:00)</div>
+        </div>
+        <div class="card-sm">
+          <div class="card-title">Paramètres des rappels</div>
+          <div style="display:flex;align-items:center;justify-content:space-between;padding:8px 0;border-bottom:1px solid #F0F4FA;"><div><div style="font-size:13px;font-weight:600;">Notifications push</div><div style="font-size:11px;color:var(--light);">Recevoir des alertes sur vos appareils</div></div><div class="toggle toggle-on"><div class="toggle-thumb"></div></div></div>
+          <div style="display:flex;align-items:center;justify-content:space-between;padding:8px 0;border-bottom:1px solid #F0F4FA;"><div><div style="font-size:13px;font-weight:600;">Rappels par e-mail</div><div style="font-size:11px;color:var(--light);">Résumé quotidien à 07:00</div></div><div class="toggle toggle-on"><div class="toggle-thumb"></div></div></div>
+          <div style="display:flex;align-items:center;justify-content:space-between;padding:8px 0;"><div><div style="font-size:13px;font-weight:600;">Durée du report</div><div style="font-size:11px;color:var(--light);">Par défaut : 15 minutes</div></div><select class="form-input" style="width:100px;padding:6px 10px;"><option>15 min</option><option>30 min</option></select></div>
+        </div>
+      </div>
+    </div>
+  </div><!-- /medications -->
+
+  <!-- ══ SCREEN: STATISTICS ══ -->
+  <div class="screen" id="sc-statistics">
+    <div class="sec-header"><div><div class="sec-title">Statistiques &amp; Rapports</div><div class="sec-sub">Analyse hebdomadaire — 7 au 13 avril 2026</div></div><div style="display:flex;gap:8px;margin-left:auto;"><div class="seg-btns" style="width:280px;"><div class="seg-btn">Jour</div><div class="seg-btn sel">Semaine</div><div class="seg-btn">Mois</div><div class="seg-btn">3 Mois</div></div><button class="export-btn"><span>📄</span>Exporter rapport PDF</button></div></div>
+    <!-- KPIs -->
+    <div class="grid-4" style="margin-bottom:18px;">
+      <div class="kpi"><div class="kpi-lbl">Glycémie moy. hebdo</div><div class="kpi-val" style="color:var(--blue);">118 <span style="font-size:16px;">mg/dL</span></div><div class="kpi-change ok">↑ +2 vs sem. dernière</div></div>
+      <div class="kpi"><div class="kpi-lbl">Temps dans la cible</div><div class="kpi-val" style="color:var(--green);">74 %</div><div class="kpi-change ok">↑ +5 % amélioration</div></div>
+      <div class="kpi"><div class="kpi-lbl">HbA1c (estimée)</div><div class="kpi-val" style="color:var(--purple);">6,8 %</div><div class="kpi-change down">↓ −0,2 en baisse</div></div>
+      <div class="kpi"><div class="kpi-lbl">Observance médicaments</div><div class="kpi-val" style="color:var(--green);">93 %</div><div class="kpi-change ok">1 oubli cette semaine</div></div>
+    </div>
+    <!-- Charts Row -->
+    <div class="grid-2" style="margin-bottom:18px;">
+      <!-- Glucose 7-day bar chart -->
+      <div class="card">
+        <div class="card-title">Moyenne glycémique 7 jours <div class="card-sub">mg/dL · Cible &lt; 120</div></div>
+        <div style="display:flex;align-items:flex-end;gap:10px;height:120px;padding:10px 0 0;border-bottom:1px solid #EEF2F7;">
+          <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;"><div style="font-size:10px;font-weight:600;color:var(--blue);">122</div><div style="flex:1;background:rgba(74,144,226,0.45);border-radius:5px 5px 0 0;width:100%;min-height:20px;"></div><div style="font-size:10px;color:var(--light);">Lun</div></div>
+          <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;"><div style="font-size:10px;font-weight:600;color:var(--green);">110</div><div style="flex:0.8;background:rgba(46,204,113,0.5);border-radius:5px 5px 0 0;width:100%;min-height:18px;"></div><div style="font-size:10px;color:var(--light);">Mar</div></div>
+          <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;"><div style="font-size:10px;font-weight:600;color:var(--orange);">130</div><div style="flex:1.3;background:rgba(244,156,18,0.45);border-radius:5px 5px 0 0;width:100%;min-height:26px;"></div><div style="font-size:10px;color:var(--light);">Mer</div></div>
+          <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;"><div style="font-size:10px;font-weight:600;color:var(--blue);">115</div><div style="flex:0.85;background:rgba(74,144,226,0.45);border-radius:5px 5px 0 0;width:100%;min-height:17px;"></div><div style="font-size:10px;color:var(--light);">Jeu</div></div>
+          <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;"><div style="font-size:10px;font-weight:600;color:var(--blue);">124</div><div style="flex:1.1;background:rgba(74,144,226,0.45);border-radius:5px 5px 0 0;width:100%;min-height:22px;"></div><div style="font-size:10px;color:var(--light);">Ven</div></div>
+          <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;"><div style="font-size:10px;font-weight:600;color:var(--green);">108</div><div style="flex:0.72;background:rgba(46,204,113,0.5);border-radius:5px 5px 0 0;width:100%;min-height:14px;"></div><div style="font-size:10px;color:var(--light);">Sam</div></div>
+          <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;"><div style="font-size:10px;font-weight:700;color:var(--blue);">118</div><div style="flex:1.05;background:var(--blue);border-radius:5px 5px 0 0;width:100%;min-height:21px;"></div><div style="font-size:10px;color:var(--blue);font-weight:600;">Dim</div></div>
+        </div>
+        <div style="display:flex;gap:14px;margin-top:10px;font-size:11px;color:var(--light);">
+          <span style="color:var(--green);">● Meilleure : Sam 108</span>
+          <span style="color:var(--orange);">● Pire : Mer 130</span>
+          <span>Moy. : 118 mg/dL</span>
+        </div>
+      </div>
+      <!-- HbA1c Trend -->
+      <div class="card">
+        <div class="card-title">Tendance HbA1c <div class="card-sub">Estimée à partir des capteurs</div></div>
+        <svg viewBox="0 0 400 130" style="width:100%;height:130px;">
+          <line x1="40" y1="20" x2="380" y2="20" stroke="#EEF2F7" stroke-width="1"/>
+          <line x1="40" y1="60" x2="380" y2="60" stroke="#EEF2F7" stroke-width="1"/>
+          <line x1="40" y1="100" x2="380" y2="100" stroke="#EEF2F7" stroke-width="1"/>
+          <text x="36" y="24" font-size="9" fill="#9AAAB8" text-anchor="end">7.5%</text>
+          <text x="36" y="64" font-size="9" fill="#9AAAB8" text-anchor="end">7.0%</text>
+          <text x="36" y="104" font-size="9" fill="#9AAAB8" text-anchor="end">6.5%</text>
+          <!-- Target line at 7% -->
+          <line x1="40" y1="60" x2="380" y2="60" stroke="rgba(46,204,113,0.4)" stroke-width="1.5" stroke-dasharray="4"/>
+          <text x="382" y="64" font-size="9" fill="rgba(46,204,113,0.7)" font-weight="600">Cible</text>
+          <!-- Data line: Jan 7.2, Feb 7.0, Mar 6.9, Apr 6.8 -->
+          <polyline points="80,40 180,60 280,72 360,80" fill="none" stroke="var(--purple)" stroke-width="2.5" stroke-linejoin="round"/>
+          <polygon points="80,40 180,60 280,72 360,80 360,130 80,130" fill="rgba(139,68,212,0.08)"/>
+          <circle cx="80" cy="40" r="5" fill="var(--purple)" stroke="#fff" stroke-width="2"/>
+          <circle cx="180" cy="60" r="5" fill="var(--purple)" stroke="#fff" stroke-width="2"/>
+          <circle cx="280" cy="72" r="5" fill="var(--purple)" stroke="#fff" stroke-width="2"/>
+          <circle cx="360" cy="80" r="6" fill="var(--green)" stroke="#fff" stroke-width="2.5"/>
+          <text x="80" y="112" font-size="10" fill="#9AAAB8" text-anchor="middle">Jan</text>
+          <text x="180" y="112" font-size="10" fill="#9AAAB8" text-anchor="middle">Fév</text>
+          <text x="280" y="112" font-size="10" fill="#9AAAB8" text-anchor="middle">Mar</text>
+          <text x="360" y="112" font-size="10" fill="var(--green)" text-anchor="middle" font-weight="600">Avr ↓</text>
+          <text x="80" y="34" font-size="10" fill="var(--purple)" text-anchor="middle" font-weight="600">7,2 %</text>
+          <text x="360" y="74" font-size="10" fill="var(--green)" text-anchor="middle" font-weight="700">6,8 %</text>
+        </svg>
+        <div style="font-size:12px;color:var(--green);background:var(--green-lt);padding:8px 12px;border-radius:8px;">✓ HbA1c améliorée de 0,4 % en 4 mois — Continuez ainsi !</div>
+      </div>
+    </div>
+    <!-- Summary Table + Export -->
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-title">Synthèse hebdomadaire</div>
+        <table class="tbl">
+          <thead><tr><th>Indicateur</th><th>Cette semaine</th><th>Semaine dernière</th><th>Tendance</th></tr></thead>
+          <tbody>
+            <tr><td>Glycémie moy.</td><td style="font-weight:600;">118 mg/dL</td><td style="color:var(--light);">116 mg/dL</td><td style="color:var(--orange);">↑ +2</td></tr>
+            <tr><td>% dans la cible</td><td style="font-weight:600;color:var(--green);">74 %</td><td style="color:var(--light);">69 %</td><td style="color:var(--green);">↑ +5 %</td></tr>
+            <tr><td>Total des mesures</td><td style="font-weight:600;">47</td><td style="color:var(--light);">44</td><td style="color:var(--green);">↑ +3</td></tr>
+            <tr><td>Observance médoc.</td><td style="font-weight:600;color:var(--green);">93 %</td><td style="color:var(--light);">86 %</td><td style="color:var(--green);">↑ +7 %</td></tr>
+            <tr><td>Calories moy./jour</td><td style="font-weight:600;">1 380 kcal</td><td style="color:var(--light);">1 440 kcal</td><td style="color:var(--green);">↓ −60</td></tr>
+            <tr><td>Meilleur jour</td><td style="font-weight:600;">Mardi</td><td style="color:var(--light);">Dimanche</td><td>—</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="card">
+        <div class="card-title">Exporter le rapport médical</div>
+        <p style="font-size:13px;color:var(--mid);line-height:1.6;margin-bottom:16px;">Générez un rapport PDF complet pour votre médecin, incluant les courbes glycémiques, l'historique des médicaments, la tendance HbA1c et les données nutritionnelles pour la période sélectionnée.</p>
+        <div class="form-group"><div class="form-label">Période du rapport</div><div class="seg-btns"><div class="seg-btn">1 Semaine</div><div class="seg-btn sel">1 Mois</div><div class="seg-btn">3 Mois</div></div></div>
+        <div class="form-group"><div class="form-label">Inclure dans le rapport</div>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:4px;">
+            <label style="display:flex;align-items:center;gap:6px;font-size:13px;cursor:pointer;"><input type="checkbox" checked> Courbes glycémiques</label>
+            <label style="display:flex;align-items:center;gap:6px;font-size:13px;cursor:pointer;"><input type="checkbox" checked> Tendance HbA1c</label>
+            <label style="display:flex;align-items:center;gap:6px;font-size:13px;cursor:pointer;"><input type="checkbox" checked> Médicaments</label>
+            <label style="display:flex;align-items:center;gap:6px;font-size:13px;cursor:pointer;"><input type="checkbox"> Journal nutrition</label>
+          </div>
+        </div>
+        <button class="export-btn" style="width:100%;justify-content:center;"><span>📄</span>Générer &amp; Télécharger PDF</button>
+      </div>
+    </div>
+  </div><!-- /statistics -->
+
+  <!-- ══ SCREEN: FOOD ADVICE ══ -->
+  <div class="screen" id="sc-food-advice">
+    <div class="sec-header"><div><div class="sec-title">Conseils alimentaires</div><div class="sec-sub">Choisir les bons aliments pour un meilleur contrôle glycémique</div></div></div>
+    <!-- Intro -->
+    <div style="background:linear-gradient(135deg,#E8FBF2,#EEF5FF);border-radius:16px;padding:18px 22px;margin-bottom:18px;display:flex;align-items:center;gap:16px;">
+      <div style="font-size:32px;">💡</div>
+      <div><div style="font-size:14px;font-weight:700;color:var(--dark);">Système de feux tricolores pour l'index glycémique</div><div style="font-size:13px;color:var(--mid);margin-top:3px;">Les aliments sont classés Vert / Orange / Rouge selon leur impact glycémique. Les aliments verts ont un effet minimal sur la glycémie et peuvent être consommés librement.</div></div>
+    </div>
+    <!-- Categories -->
+    <div style="display:flex;gap:10px;margin-bottom:18px;flex-wrap:wrap;">
+      <button class="seg-btn sel" style="flex:none;width:auto;padding:8px 20px;">Tous les aliments</button>
+      <button class="seg-btn" style="flex:none;width:auto;padding:8px 20px;">🌾 Céréales</button>
+      <button class="seg-btn" style="flex:none;width:auto;padding:8px 20px;">🥩 Protéines</button>
+      <button class="seg-btn" style="flex:none;width:auto;padding:8px 20px;">🥦 Légumes</button>
+      <button class="seg-btn" style="flex:none;width:auto;padding:8px 20px;">🍎 Fruits</button>
+      <button class="seg-btn" style="flex:none;width:auto;padding:8px 20px;">🥛 Produits laitiers</button>
+    </div>
+    <!-- Food Grid -->
+    <div class="food-grid">
+      <div class="food-card"><div class="food-emoji-area" style="background:var(--green-lt);">🍠<div class="food-tl" style="background:var(--green);"></div></div><div class="food-info"><div class="food-name">Patate douce</div><div class="food-gi">IG bas · 54 · Céréales</div><div class="food-cal" style="color:var(--green);">86 kcal / 100 g</div></div></div>
+      <div class="food-card"><div class="food-emoji-area" style="background:var(--orange-lt);">🍚<div class="food-tl" style="background:var(--orange);"></div></div><div class="food-info"><div class="food-name">Riz complet</div><div class="food-gi">IG moyen · 68 · Céréales</div><div class="food-cal" style="color:var(--orange);">216 kcal / 100 g</div></div></div>
+      <div class="food-card"><div class="food-emoji-area" style="background:var(--green-lt);">🌾<div class="food-tl" style="background:var(--green);"></div></div><div class="food-info"><div class="food-name">Flocons d'avoine</div><div class="food-gi">IG bas · 55 · Céréales</div><div class="food-cal" style="color:var(--green);">150 kcal / 100 g</div></div></div>
+      <div class="food-card"><div class="food-emoji-area" style="background:var(--red-lt);">🍞<div class="food-tl" style="background:var(--red);"></div></div><div class="food-info"><div class="food-name">Pain blanc</div><div class="food-gi">IG élevé · 75 · Céréales</div><div class="food-cal" style="color:var(--red);">265 kcal · À limiter !</div></div></div>
+      <div class="food-card"><div class="food-emoji-area" style="background:var(--green-lt);">🥛<div class="food-tl" style="background:var(--green);"></div></div><div class="food-info"><div class="food-name">Yaourt grec</div><div class="food-gi">IG bas · 36 · Produits laitiers</div><div class="food-cal" style="color:var(--green);">100 kcal / 150 g</div></div></div>
+      <div class="food-card"><div class="food-emoji-area" style="background:var(--orange-lt);">🍌<div class="food-tl" style="background:var(--orange);"></div></div><div class="food-info"><div class="food-name">Banane</div><div class="food-gi">IG moyen · 62 · Fruits</div><div class="food-cal" style="color:var(--orange);">89 kcal / 100 g</div></div></div>
+      <div class="food-card"><div class="food-emoji-area" style="background:var(--green-lt);">🥗<div class="food-tl" style="background:var(--green);"></div></div><div class="food-info"><div class="food-name">Salade composée</div><div class="food-gi">IG très bas · 10 · Légumes</div><div class="food-cal" style="color:var(--green);">25 kcal / 100 g</div></div></div>
+      <div class="food-card"><div class="food-emoji-area" style="background:var(--green-lt);">🥦<div class="food-tl" style="background:var(--green);"></div></div><div class="food-info"><div class="food-name">Brocoli</div><div class="food-gi">IG très bas · 15 · Légumes</div><div class="food-cal" style="color:var(--green);">34 kcal / 100 g</div></div></div>
+      <div class="food-card"><div class="food-emoji-area" style="background:var(--green-lt);">🍗<div class="food-tl" style="background:var(--green);"></div></div><div class="food-info"><div class="food-name">Poulet grillé</div><div class="food-gi">Sans IG · Protéines</div><div class="food-cal" style="color:var(--green);">165 kcal / 100 g</div></div></div>
+      <div class="food-card"><div class="food-emoji-area" style="background:var(--red-lt);">🍕<div class="food-tl" style="background:var(--red);"></div></div><div class="food-info"><div class="food-name">Pizza</div><div class="food-gi">IG élevé · 80 · Mixte</div><div class="food-cal" style="color:var(--red);">266 kcal · À limiter !</div></div></div>
+      <div class="food-card"><div class="food-emoji-area" style="background:var(--green-lt);">🥚<div class="food-tl" style="background:var(--green);"></div></div><div class="food-info"><div class="food-name">Œufs</div><div class="food-gi">Sans IG · Protéines</div><div class="food-cal" style="color:var(--green);">155 kcal / 100 g</div></div></div>
+      <div class="food-card"><div class="food-emoji-area" style="background:var(--orange-lt);">🍎<div class="food-tl" style="background:var(--orange);"></div></div><div class="food-info"><div class="food-name">Pomme</div><div class="food-gi">IG bas-moyen · 40 · Fruits</div><div class="food-cal" style="color:var(--orange);">52 kcal / 100 g</div></div></div>
+    </div>
+  </div><!-- /food-advice -->
+
+  <!-- ══ SCREEN: PROFILE ══ -->
+  <div class="screen" id="sc-profile">
+    <div class="sec-header"><div><div class="sec-title">Profil &amp; Paramètres</div><div class="sec-sub">Gérez votre profil médical et les préférences de l'application</div></div></div>
+    <div class="grid-2" style="align-items:start;gap:18px;">
+      <!-- LEFT -->
+      <div style="display:flex;flex-direction:column;gap:18px;">
+        <!-- Profile card -->
+        <div class="card" style="text-align:center;padding:32px 24px;">
+          <div style="width:80px;height:80px;border-radius:50%;background:linear-gradient(135deg,var(--blue-dk),var(--blue));display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:800;color:#fff;margin:0 auto 16px;">WF</div>
+          <div style="font-size:20px;font-weight:700;color:var(--dark);">Wilfried Fomekong</div>
+          <div style="font-size:13px;color:var(--mid);margin-top:4px;">fomekongwilfried06@gmail.com</div>
+          <div style="display:flex;justify-content:center;gap:12px;margin-top:16px;">
+            <span style="background:var(--blue-lt);color:var(--blue-dk);padding:5px 14px;border-radius:20px;font-size:12px;font-weight:600;">Diabète Type 2</span>
+            <span style="background:var(--purple-lt);color:var(--purple);padding:5px 14px;border-radius:20px;font-size:12px;font-weight:600;">HbA1c 6,8 %</span>
+          </div>
+          <button class="btn-outline" style="margin-top:18px;width:100%;">Modifier le profil</button>
+        </div>
+        <!-- Medical Info -->
+        <div class="card">
+          <div class="card-title">Informations médicales</div>
+          <table class="tbl">
+            <tbody>
+              <tr><td style="color:var(--light);font-size:12px;">Type de diabète</td><td style="font-weight:600;">Type 2</td></tr>
+              <tr><td style="color:var(--light);font-size:12px;">HbA1c cible</td><td style="font-weight:600;">&lt; 7,0 %</td></tr>
+              <tr><td style="color:var(--light);font-size:12px;">Âge</td><td style="font-weight:600;">34 ans</td></tr>
+              <tr><td style="color:var(--light);font-size:12px;">Poids</td><td style="font-weight:600;">72 kg</td></tr>
+              <tr><td style="color:var(--light);font-size:12px;">Taille</td><td style="font-weight:600;">175 cm</td></tr>
+              <tr><td style="color:var(--light);font-size:12px;">IMC</td><td style="font-weight:600;">23,5 (Normal)</td></tr>
+              <tr><td style="color:var(--light);font-size:12px;">Sexe</td><td style="font-weight:600;">Masculin</td></tr>
+              <tr><td style="color:var(--light);font-size:12px;">Médecin</td><td style="font-weight:600;">Dr Martin — Endocrinologie</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <!-- RIGHT: Settings -->
+      <div>
+        <div class="card">
+          <div class="card-title">Paramètres de l'application</div>
+          <div class="settings-row"><div class="sr-icon" style="background:var(--blue-lt);">🔔</div><div><div class="sr-title">Notifications push</div><div class="sr-sub">Rappels de médicaments &amp; alertes glycémiques</div></div><div class="sr-right"><div class="toggle toggle-on"><div class="toggle-thumb"></div></div></div></div>
+          <div class="settings-row"><div class="sr-icon" style="background:var(--orange-lt);">📧</div><div><div class="sr-title">Résumé par e-mail</div><div class="sr-sub">Résumé quotidien à 07:00</div></div><div class="sr-right"><div class="toggle toggle-on"><div class="toggle-thumb"></div></div></div></div>
+          <div class="settings-row"><div class="sr-icon" style="background:var(--green-lt);">🎯</div><div><div class="sr-title">Seuils d'alerte glycémique</div><div class="sr-sub">Bas : 70 mg/dL · Haut : 180 mg/dL</div></div><div class="sr-right"><button class="btn-outline" style="padding:6px 14px;font-size:12px;">Configurer</button></div></div>
+          <div class="settings-row"><div class="sr-icon" style="background:var(--purple-lt);">🌐</div><div><div class="sr-title">Unités &amp; Langue</div><div class="sr-sub">mg/dL · Français · Format 24 h</div></div><div class="sr-right"><button class="btn-outline" style="padding:6px 14px;font-size:12px;">Modifier</button></div></div>
+          <div class="settings-row"><div class="sr-icon" style="background:var(--soft);">📲</div><div><div class="sr-title">Appareils connectés</div><div class="sr-sub">Capteur de glycémie en continu (CGM)</div></div><div class="sr-right"><span style="font-size:12px;font-weight:600;color:var(--green);">● Connecté</span></div></div>
+          <div class="settings-row"><div class="sr-icon" style="background:var(--soft);">🔒</div><div><div class="sr-title">Confidentialité &amp; Données</div><div class="sr-sub">Gérer vos données de santé &amp; exports</div></div><div class="sr-right"><button class="btn-outline" style="padding:6px 14px;font-size:12px;">Gérer</button></div></div>
+          <div class="settings-row"><div class="sr-icon" style="background:var(--soft);">❓</div><div><div class="sr-title">Aide &amp; Support</div><div class="sr-sub">Documentation, FAQ, contact</div></div><div class="sr-right"><button class="btn-outline" style="padding:6px 14px;font-size:12px;">Ouvrir</button></div></div>
+          <div class="settings-row" style="border-bottom:none;"><div class="sr-icon" style="background:var(--red-lt);">🚪</div><div><div class="sr-title" style="color:var(--red);">Déconnexion</div><div class="sr-sub">Se déconnecter de votre compte</div></div><div class="sr-right"><button style="border:1.5px solid var(--red);background:transparent;color:var(--red);padding:6px 16px;border-radius:8px;font-size:12px;font-weight:600;cursor:pointer;">Déconnexion</button></div></div>
+        </div>
+        <!-- App info -->
+        <div class="card-sm" style="margin-top:18px;text-align:center;">
+          <div style="font-size:13px;font-weight:600;color:var(--dark);">NutriCare+ v1.0</div>
+          <div style="font-size:11px;color:var(--light);margin-top:4px;">Projet Étudiant 2026 · Wilfried Fomekong</div>
+          <div style="font-size:11px;color:var(--light);margin-top:2px;">Développé avec ❤️ pour la gestion du diabète</div>
+        </div>
+      </div>
+    </div>
+  </div><!-- /profile -->
+
+</main>
+</div>
+
+<script>
+const titles = {
+  'dashboard':'Tableau de bord','glucose':'Glycémie',
+  'nutrition':'Suivi nutritionnel','medications':'Médicaments & Rappels',
+  'statistics':'Statistiques & Rapports','food-advice':'Conseils alimentaires',
+  'profile':'Profil & Paramètres'
+};
+function nav(el, id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById('sc-' + id).classList.add('active');
+  document.querySelectorAll('.s-item').forEach(n => n.classList.remove('active'));
+  if(el) el.classList.add('active');
+  document.getElementById('page-title').textContent = titles[id] || id;
+}
+</script>
+</body>
+</html>

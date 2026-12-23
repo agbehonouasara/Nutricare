@@ -1,0 +1,147 @@
+erDiagram
+    UTILISATEUR {
+        int id_utilisateur PK
+        string email
+        string mot_de_passe_hash
+        string prenom
+        int age
+        string sexe
+        string unite_glycemie
+        date date_creation
+    }
+
+    PROFIL_MEDICAL {
+        int id_profil PK
+        int id_utilisateur FK
+        float poids_kg
+        float taille_cm
+        string type_diabete
+        date date_diagnostic
+        float hba1c_cible
+        float glycemie_min_jeun
+        float glycemie_max_jeun
+        float glycemie_min_postrepas
+        float glycemie_max_postrepas
+        int calories_max
+        int sucre_max_g
+        date date_mise_a_jour
+    }
+
+    TRAITEMENT {
+        int id_traitement PK
+        int id_utilisateur FK
+        string nom_medicament
+        string type_medicament
+        string dosage
+        string frequence
+        boolean actif
+        date date_debut
+        date date_fin
+    }
+
+    HORAIRE_PRISE {
+        int id_horaire PK
+        int id_traitement FK
+        time heure_prevue
+        string label
+    }
+
+    PRISE_MEDICAMENT {
+        int id_prise PK
+        int id_horaire FK
+        int id_utilisateur FK
+        date date_prise
+        time heure_prevue
+        time heure_effective
+        string statut
+        int nb_reports
+    }
+
+    MESURE_GLYCEMIE {
+        int id_mesure PK
+        int id_utilisateur FK
+        date date_mesure
+        time heure_mesure
+        float valeur
+        string unite
+        string contexte
+        string statut_cible
+        string note
+    }
+
+    REPAS {
+        int id_repas PK
+        int id_utilisateur FK
+        date date_repas
+        time heure_repas
+        string type_repas
+        float total_calories
+        float total_glucides_g
+        float total_sucre_g
+        string score_feu
+        string note
+    }
+
+    ALIMENT {
+        int id_aliment PK
+        string nom
+        string categorie
+        string feu_tricolore
+        int indice_glycemique
+        float calories_100g
+        float glucides_100g
+        float sucre_100g
+    }
+
+    LIGNE_REPAS {
+        int id_ligne PK
+        int id_repas FK
+        int id_aliment FK
+        float quantite_g
+        float calories
+        float glucides_g
+        float sucre_g
+    }
+
+    ALIMENT_FAVORI {
+        int id_favori PK
+        int id_utilisateur FK
+        int id_aliment FK
+        date date_ajout
+    }
+
+    ALERTE {
+        int id_alerte PK
+        int id_utilisateur FK
+        int id_mesure FK
+        date date_alerte
+        string type_alerte
+        string message
+        string valeur_detectee
+        string seuil_depasse
+        boolean lue
+    }
+
+    RAPPORT_PDF {
+        int id_rapport PK
+        int id_utilisateur FK
+        date date_debut
+        date date_fin
+        date date_generation
+        string chemin_fichier
+    }
+
+    UTILISATEUR ||--|| PROFIL_MEDICAL : "possede"
+    UTILISATEUR ||--o{ TRAITEMENT : "suit"
+    TRAITEMENT ||--o{ HORAIRE_PRISE : "planifie"
+    HORAIRE_PRISE ||--o{ PRISE_MEDICAMENT : "genere"
+    UTILISATEUR ||--o{ PRISE_MEDICAMENT : "enregistre"
+    UTILISATEUR ||--o{ MESURE_GLYCEMIE : "saisit"
+    UTILISATEUR ||--o{ REPAS : "enregistre"
+    REPAS ||--o{ LIGNE_REPAS : "contient"
+    ALIMENT ||--o{ LIGNE_REPAS : "compose"
+    UTILISATEUR ||--o{ ALIMENT_FAVORI : "ajoute"
+    ALIMENT ||--o{ ALIMENT_FAVORI : "est favori de"
+    UTILISATEUR ||--o{ ALERTE : "recoit"
+    MESURE_GLYCEMIE ||--o{ ALERTE : "provoque"
+    UTILISATEUR ||--o{ RAPPORT_PDF : "genere"

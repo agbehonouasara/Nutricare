@@ -1,0 +1,8 @@
+RewriteEngine On
+
+# Laisse passer les fichiers et dossiers réels (assets/, Inscription/, profil.php, _dev_login.php…)
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+
+# Tout le reste passe par le front controller
+RewriteRule ^ index.php [QSA,L]

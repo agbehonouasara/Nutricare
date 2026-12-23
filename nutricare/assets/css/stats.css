@@ -1,0 +1,33 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500&family=Instrument+Sans:wght@300;400;500&display=swap');
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+    --green-deep:  #052e2c;
+    --green-mid:   #0f6e56;
+    --green-main:  #1d9e75;
+    --green-light: #5dcaa5;
+    --green-pale:  #e1f5ee;
+
+    --text:        #1a1e1d;
+    --text-muted:  #46544f;
+    --text-hint:   #748884;
+    --border:      #d8e5e2;
+    --bg:          #f4f8f7;
+    --white:       #ffffff;
+    --error:       #c0392b;
+
+    --col-primary: var(--green-main);
+    --col-normal:  var(--green-main);
+    --col-eleve:   #b9770e;
+    --col-bas:     var(--error);
+
+    --radius-sm:   8px;
+    --radius-md:   12px;
+    --radius-lg:   18px;
+    --shadow:      0 2px 10px rgba(5, 46, 44, 0.06);
+    --transition:  0.18s ease;
+
+    --barre-w:   220px;
+    --barre-bg:  var(--green-deep);
+}

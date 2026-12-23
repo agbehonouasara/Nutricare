@@ -1,0 +1,702 @@
+/* =========================
+   THEME GLOBAL NUTRICARE+
+========================= */
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500&family=Instrument+Sans:wght@300;400;500&display=swap');
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+    --green-deep:  #052e2c;
+    --green-mid:   #0f6e56;
+    --green-main:  #1d9e75;
+    --green-light: #5dcaa5;
+    --green-pale:  #e1f5ee;
+
+    --text:        #1a1e1d;
+    --text-muted:  #46544f;
+    --text-hint:   #748884;
+    --border:      #d8e5e2;
+    --bg:          #f4f8f7;
+    --white:       #ffffff;
+    --error:       #c0392b;
+
+    --col-primary: var(--green-main);
+    --col-normal:  var(--green-main);
+    --col-eleve:   #b9770e;
+    --col-bas:     var(--error);
+
+    --radius-sm:   8px;
+    --radius-md:   12px;
+    --radius-lg:   18px;
+    --shadow:      0 2px 10px rgba(5, 46, 44, 0.06);
+    --transition:  0.18s ease;
+
+    /* ── Sidebar ── */
+    --barre-w:             230px;
+    --barre-bg:            var(--green-deep);
+    --barre-hover:         rgba(255,255,255,.06);
+    --barre-active-bg:     rgba(29, 158, 117, .18);
+    --barre-active-border: var(--green-main);
+
+    /* ── Aliases pour compatibilité règles existantes ── */
+    --bg-main:      var(--bg);
+    --sidebar:      var(--green-deep);
+    --text-light:   var(--text-hint);
+    --blue:         var(--green-main);
+    --blue-dark:    var(--green-mid);
+    --blue-light:   var(--green-pale);
+    --orange:       var(--col-eleve);
+    --orange-light: rgba(185, 119, 14, 0.10);
+    --red:          var(--error);
+    --green:        var(--green-main);
+}
+
+
+body {
+    margin: 0;
+    font-family: 'Instrument Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+}
+
+/* =========================
+   SIDEBAR GAUCHE
+========================= */
+
+.barre {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: var(--barre-w);
+    height: 100vh;
+    background: var(--barre-bg);
+    color: #c8cdd8;
+    padding: 20px 0;
+    z-index: 100;
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+}
+
+/* Logo / nom app */
+
+.barre_brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 0 18px 20px;
+    border-bottom: 1px solid rgba(255,255,255,.08);
+}
+
+.barre_logo {
+    width: 34px;
+    height: 34px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.barre_logo img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.barre_logo img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.barre_app_name {
+    color: white;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.1;
+}
+
+.barre_tagline {
+    color: rgba(255,255,255,.4);
+    font-size: 10px;
+}
+
+/* Navigation */
+
+.barre_nav {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.barre_section_label {
+    color: #4b5563;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    padding: 10px 18px 4px;
+}
+
+.barre_link {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 18px;
+    color: #9ca3af;
+    text-decoration: none;
+    font-size: 13.5px;
+    font-weight: 400;
+    border-left: 3px solid transparent;
+    transition: var(--transition);
+}
+
+.barre_link:hover {
+    background: var(--barre-hover);
+    color: white;
+}
+
+.barre_link--active {
+    background: var(--barre-active-bg);
+    border-left: 3px solid var(--barre-active-border);
+    color: #fff;
+}
+
+.barre_link--active .barre_icon {
+    background: var(--barre-active-border);
+    color: #fff;
+}
+
+.barre_icon {
+    width: 22px;
+    height: 22px;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+}
+
+/* Badge rouge médicaments */
+
+.barre_badge {
+    margin-left: auto;
+    background: var(--red);
+    color: white;
+    font-size: 11px;
+    padding: 2px 7px;
+    border-radius: 999px;
+}
+
+/* User bas sidebar */
+
+.barre_user {
+    margin-top: auto;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 18px;
+    border-top: 1px solid rgba(255,255,255,.08);
+}
+
+.barre_avatar {
+    width: 32px;
+    height: 32px;
+    background: var(--col-primary);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    color: #fff;
+    font-size: 12px;
+    flex-shrink: 0;
+}
+
+.barre_user_name { font-size: 13px; color: #fff; font-weight: 600; }
+.barre_user_meta { font-size: 10px; color: rgba(255,255,255,.4); }
+
+/* =========================
+   CONTENU PRINCIPAL
+========================= */
+
+.main {
+    margin-left: var(--barre-w);
+    min-height: 100vh;
+    padding: 16px 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+/* Top bar */
+
+.la_bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+}
+
+.la_bar_title {
+    margin: 0;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem;
+    font-weight: 500;
+    color: var(--text);
+}
+
+.la_bar_subtitle {
+    margin: 4px 0 0;
+    color: var(--text-muted);
+    font-size: 13px;
+    font-weight: 300;
+}
+
+.la_bar_actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.topbar__date {
+    background: var(--white);
+    color: var(--text-muted);
+    font-weight: 400;
+    font-size: 12.5px;
+    padding: 5px 14px;
+    border-radius: 20px;
+    border: 1px solid var(--border);
+}
+
+.la_bar_alert {
+    padding: 9px 14px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.la_bar_alert--danger {
+    background: var(--orange-light);
+    color: var(--orange);
+}
+
+/* =========================
+   ACTIONS RAPIDES
+========================= */
+
+.quick_actions {
+    display: flex;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 22px;
+}
+
+.quick_action {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: linear-gradient(135deg, var(--green-mid), var(--green-deep));
+    color: var(--white);
+    border: none;
+    border-radius: var(--radius-sm);
+    padding: 9px 16px;
+    font-size: 13px;
+    font-weight: 500;
+    font-family: 'Instrument Sans', sans-serif;
+    text-decoration: none;
+    box-shadow: 0 4px 14px rgba(15, 110, 86, 0.3);
+    transition: filter var(--transition), transform var(--transition);
+    cursor: pointer;
+}
+
+.quick_action:hover {
+    filter: brightness(1.08);
+    transform: translateY(-1px);
+}
+
+.quick_action_icon {
+    width: 22px;
+    height: 22px;
+    border-radius: 6px;
+    background: rgba(255, 255, 255, 0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+}
+
+/* =========================
+   CARTES INDICATEURS
+========================= */
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+    margin-bottom: 22px;
+}
+
+.card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 20px;
+    box-shadow: var(--shadow);
+}
+
+.card_label {
+    font-size: 11.5px;
+    color: var(--text-hint);
+    font-weight: 400;
+    margin-bottom: 6px;
+}
+
+.card_value {
+    font-size: 28px;
+    font-weight: 500;
+    line-height: 1;
+    color: var(--text);
+}
+
+.card_value--primary {
+    color: var(--col-primary);
+}
+
+.card_unit {
+    font-size: 13px;
+    font-weight: 400;
+    color: var(--text-muted);
+    margin-left: 4px;
+}
+
+.card_sep {
+    color: var(--text-muted);
+    margin: 0 5px;
+}
+
+
+/* =========================
+   GRILLE BAS
+========================= */
+
+.content_grid {
+    display: grid;
+    grid-template-columns: 2fr 0.8fr;
+    gap: 20px;
+}
+
+.content_grid_left,
+.content_grid_right {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.card_header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px;
+}
+
+.card_title {
+    color: var(--text);
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.card_meta {
+    color: var(--text-hint);
+    font-size: 12px;
+    font-weight: 400;
+    text-decoration: none;
+}
+
+.card_meta:hover {
+    text-decoration: underline;
+}
+
+.card_body {
+    color: var(--text);
+}
+
+/* =========================
+   LISTES / TABLE STYLE
+========================= */
+
+.list_item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 13px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.list_item:last-child {
+    border-bottom: none;
+}
+
+.list_item_main {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.list_item_title {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text);
+}
+
+.list_item_meta {
+    font-size: 12px;
+    color: var(--text-muted);
+}
+
+.empty_state--sm {
+    color: var(--text-muted);
+    font-size: 14px;
+    padding: 18px 0;
+}
+
+/* =========================
+   BOUTONS
+========================= */
+
+.btn {
+    border: none;
+    cursor: pointer;
+    border-radius: 999px;
+    font-weight: 500;
+    font-family: 'Instrument Sans', sans-serif;
+    transition: var(--transition);
+}
+
+.btn--sm {
+    padding: 7px 13px;
+    font-size: 12px;
+}
+
+.btn--outline {
+    background: var(--white);
+    border: 1px solid var(--border);
+    color: var(--text);
+}
+
+.btn--outline:hover {
+    background: var(--blue-light);
+}
+
+/* =========================
+   BADGES / DOTS STATUTS
+========================= */
+
+.dot {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    margin-right: 6px;
+}
+
+.dot--normal {
+    background: var(--green);
+}
+
+.dot--eleve {
+    background: var(--orange);
+}
+
+.dot--bas {
+    background: var(--red);
+}
+
+.dot--attente {
+    background: var(--text-muted);
+}
+
+/* =========================
+   BILAN 7 JOURS
+========================= */
+
+.bilan7 {
+    display: flex;
+    align-items: end;
+    gap: 9px;
+    min-height: 120px;
+    margin-bottom: 14px;
+}
+
+.bilan7_col {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+}
+
+.bilan7_bar {
+    width: 22px;
+    height: 70px;
+    border-radius: 5px 5px 0 0;
+    background: var(--blue);
+}
+
+.bilan7_bar--normal {
+    background: var(--green);
+}
+
+.bilan7_bar--eleve {
+    background: var(--orange);
+}
+
+.bilan7_bar--bas {
+    background: var(--red);
+}
+
+.bilan7__day {
+    font-size: 11px;
+    color: var(--text-muted);
+}
+
+.bilan7__legend {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    font-size: 12px;
+    color: var(--text-muted);
+}
+
+.legend_dot {
+    display: inline-block;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    margin-right: 4px;
+}
+
+.legend_dot_normal {
+    background: var(--green);
+}
+
+.legend_dot_eleve {
+    background: var(--orange);
+}
+
+.legend_dot_bas {
+    background: var(--red);
+}
+
+/* =========================
+   OBJECTIF MEDICAL
+========================= */
+
+.valeur {
+    font-size: 18px;
+    font-weight: 500;
+}
+
+.valeur--normal {
+    color: var(--green);
+}
+
+/* =========================
+   FORMULAIRES STYLE SCREENSHOT
+========================= */
+
+input,
+select,
+textarea {
+    width: 100%;
+    padding: 11px 13px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    font-size: 14px;
+    outline: none;
+    background: white;
+    transition: var(--transition);
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    border-color: var(--green-main);
+    box-shadow: 0 0 0 3px rgba(29, 158, 117, 0.12);
+}
+
+.form_label {
+    display: block;
+    font-size: 11px;
+    color: var(--text-muted);
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: .04em;
+    margin-bottom: 5px;
+}
+
+.form_group {
+    margin-bottom: 14px;
+}
+
+.form_button {
+    width: 100%;
+    background: linear-gradient(135deg, var(--green-mid), var(--green-deep));
+    color: var(--white);
+    border: none;
+    padding: 12px 16px;
+    border-radius: var(--radius-sm);
+    font-family: 'Instrument Sans', sans-serif;
+    font-weight: 500;
+    cursor: pointer;
+    transition: filter var(--transition);
+}
+
+.form_button:hover { filter: brightness(1.08); }
+
+.form_button:hover {
+    background: var(--blue-dark);
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media screen and (max-width: 1100px) {
+    .grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .content_grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media screen and (max-width: 760px) {
+    .barre {
+        position: static;
+        width: 100%;
+        height: auto;
+    }
+
+    .main {
+        margin-left: 0;
+        padding: 18px;
+    }
+
+    .grid {
+        grid-template-columns: 1fr;
+    }
+
+    .la_bar {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 14px;
+    }
+
+    .quick_actions {
+        justify-content: flex-start;
+    }
+}
